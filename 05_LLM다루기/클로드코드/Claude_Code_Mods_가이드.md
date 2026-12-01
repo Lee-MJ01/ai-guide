@@ -49,20 +49,31 @@ my-mod/
 
 맛보기 요청: "입력창 위에 현재 git 브랜치를 보여주는 모드 만들어줘", "스피너 옆에 이번 세션 도구 호출 횟수 표시하는 모드 만들어줘".
 
-## 3. 보관 규칙 — 어느 PC·어느 세션에서도 쓰기
+## 3. 보관·설치 규칙 — 어느 경로·세션·프로젝트·PC에서도 똑같이
 
-모드는 글(코드) 파일이라 **이 저장소 `plugins/my-mods/<이름>/`에 보관**한다(원본은 GitHub, 1장 운영 규칙과 같음). 아직 폴더가 없으면 첫 모드를 보관할 때 만든다.
+핵심: **`--plugin-dir`은 그 실행 한 번만** 켠다. 항상 켜려면 모드를 **플러그인으로 user scope 설치**한다. 이 저장소는 이미 마켓플레이스(`ai-guide`, `.claude-plugin/marketplace.json`)라서 여기에 모드를 올리면 된다.
+
+**모드를 만든 PC에서 (한 번)**
+1. Claude에게: "이 모드를 `~/ai-guide/plugins/my-mods/<이름>/`로 복사하고, 루트 `.claude-plugin/marketplace.json`의 plugins에 `{"name":"<이름>","source":"./plugins/my-mods/<이름>","version":"1.0.0"}`을 추가해줘."
+2. `claude plugin validate ~/ai-guide/plugins/my-mods/<이름>`으로 `hooks:`·`calls:` 확인, API 키·개인 경로가 코드에 없는지 확인(저장소 공개).
+3. 커밋·push: `add: <이름> 모드 (<PC>)`.
+
+**모든 PC에서 (PC마다 한 번)**
 
 ```bash
-# 1) 만든 모드를 저장소로 복사 (Claude에게 "이 모드를 ~/ai-guide/plugins/my-mods/<이름>으로 복사해줘")
-# 2) 커밋·push:  add: <이름> 모드 (<PC>)
-# 3) 다른 PC에서: git -C ~/ai-guide pull --ff-only 후
-claude --plugin-dir ~/ai-guide/plugins/my-mods/<이름>
+claude plugin marketplace add Lee-MJ01/ai-guide      # 이미 있으면 생략
+claude plugin install <이름>@ai-guide                # 기본이 user scope = 이 PC의 모든 프로젝트
 ```
 
-- 매번 켜고 싶으면 `plugins/my-mods/`를 마켓플레이스로 등록해 설치한다(`/plugin marketplace add ~/ai-guide/plugins/my-mods` → `/plugin install <이름>@<마켓 이름>`, `.claude-plugin/marketplace.json` 필요). 설치·삭제하면 `06_스킬_플러그인/컴퓨터별_설치현황.md`에 기록.
-- 보관 전 `claude plugin validate <폴더>`로 `hooks:`·`calls:` 줄을 확인하고, 코드에 API 키·경로 같은 개인 값이 없는지 본다(저장소가 공개).
-- 모드 안의 **스킬은 계정 동기화가 안 된다**. 모드는 PC마다 위 명령으로 켠다.
+- 그다음 `/plugin` → Marketplaces 탭 → `ai-guide` → **auto-update 켜기**. 저장소 마켓플레이스는 기본이 꺼짐이라, 켜 두면 모드를 고쳐 push할 때 다른 PC도 다음 실행 때 자동으로 따라온다(plugin.json·marketplace.json의 `version`을 올려야 갱신됨).
+- user scope는 `~/.claude/settings.json`의 `enabledPlugins`에 기록된다. 같은 PC의 터미널·데스크톱 앱 Code 탭(로컬 세션)·VS Code 확장이 이 파일을 같이 읽어서 한 번 설치로 셋 다 켜진다. 어느 폴더에서 `claude`를 열어도 켜진다.
+- 같은 마켓플레이스의 `my-skills`는 계정 동기화되는 PC에서는 **설치하지 않는다**(중복). 모드만 골라 설치한다.
+- 설치·삭제하면 `06_스킬_플러그인/컴퓨터별_설치현황.md`에 기록.
+
+**그래도 안 켜지는 곳**
+- 어떤 프로젝트의 `.claude/settings.local.json`·`.claude/settings.json`에 그 플러그인이 `false`면 그 프로젝트에선 꺼진다(local > project > user 순으로 이김).
+- 데스크톱 앱 WSL·SSH 세션, `"disableAllHooks": true`, `--safe-mode`, 회사 관리 설정(`allowManagedModsOnly`).
+- **Claude Code 클라우드 세션**은 PC에 설치한 플러그인을 못 본다. 거기서도 쓰려면 claude.ai 계정(claude.ai/customize/plugins)에 이 마켓플레이스를 추가한다. 계정 플러그인은 로그인한 터미널에도 `<이름>@synced`로 동기화된다 — 이 방식으로 모드까지 동작하는지는 아직 미확인이라, 확인 전까지는 PC 설치를 기본으로 한다(둘 다 하면 중복 로드).
 
 ## 4. 관리 명령
 
