@@ -13,6 +13,7 @@
 | `Agent-Reach_웹수집_CLI.md` | Claude Code가 유튜브 자막·레딧·GitHub를 직접 검색·읽게 하는 CLI | youtube-watch와 나눠 씀 |
 | `MULTI_AGENT_GATEWAY_BUILD.md` | 주 에이전트 + 저비용 보조 모델(OmniRoute) 구현 요청서. 에이전트에 그대로 전달용 | — |
 | `FreeLLMAPI-Sync/index.md` | 무료 LLM 통합 API 설정 파일 안내 (파일 자체는 `[Drive]`) | freellmapi |
+| `클로드코드/Claude_Code_Mods_가이드.md` | Claude Code에 패널·명령어·세션 간 인수인계·싼 모델 우회를 모드로 추가 (Claude Code에서만 동작) | plugin-authoring(내장) |
 | `클로드코드/index.md` | Claude Code 활용 노하우 PDF 목록 (PDF는 `[Drive]`), 외부 무료 가이드 모음(게으른 빌더 89편) | — |
 
 - 스킬·플러그인 자체의 목록과 설치 현황은 `06_스킬_플러그인/`에서 관리한다.
