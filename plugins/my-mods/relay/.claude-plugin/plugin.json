@@ -1,0 +1,6 @@
+{
+  "name": "relay",
+  "version": "0.1.0",
+  "author": { "name": "Lee-MJ01" },
+  "description": "다른 Claude Code 세션에 메시지·핸드오프 요약을 (확인 후) 보내고, 들어온 메시지는 토스트로 알려 줍니다."
+}

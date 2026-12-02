@@ -1,0 +1,6 @@
+{
+  "name": "dashboard",
+  "version": "0.1.0",
+  "description": "컨텍스트 사용량·세션 토큰·실행 중 도구·최근 수정 파일·메모를 보여주는 대시보드 창 (/dashboard, /note)",
+  "types": "./types/index.d.ts"
+}

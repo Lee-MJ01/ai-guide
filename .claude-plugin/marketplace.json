@@ -12,6 +12,30 @@
       "source": "./plugins/my-skills",
       "description": "지원 파이프라인·자소서·기업분석·영상분석·PDF분석·FreeLLMAPI·Claude vs Codex 토론·가이드 자료 등록·Obsidian 프로젝트 인수인계 스킬 9종",
       "version": "1.3.1"
+    },
+    {
+      "name": "enjoytrip-status",
+      "source": "./plugins/my-mods/enjoytrip-status",
+      "description": "EnjoyTrip(spring-project) 브랜치·진행 단계 띠 + /trip-status (모드)",
+      "version": "0.1.0"
+    },
+    {
+      "name": "relay",
+      "source": "./plugins/my-mods/relay",
+      "description": "세션끼리 메시지·작업 인수인계 /relay /handoff, 보내기 전 확인 (모드)",
+      "version": "0.1.0"
+    },
+    {
+      "name": "dashboard",
+      "source": "./plugins/my-mods/dashboard",
+      "description": "컨텍스트·토큰·실행 도구·수정 파일 패널 /dash + /note 메모 (모드)",
+      "version": "0.1.0"
+    },
+    {
+      "name": "thrifty",
+      "source": "./plugins/my-mods/thrifty",
+      "description": "단순 서브에이전트만 haiku로 /thrifty on|off|stats, 기본 off (모드)",
+      "version": "0.1.0"
     }
   ]
 }

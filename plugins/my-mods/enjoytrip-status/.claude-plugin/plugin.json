@@ -1,0 +1,14 @@
+{
+  "name": "enjoytrip-status",
+  "version": "0.1.0",
+  "description": "EnjoyTrip 프로젝트의 브랜치·진행 단계를 프롬프트 위 띠로 보여주고 /trip-status 로 요약합니다.",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "statusPath": {
+      "type": "string",
+      "title": "STATUS 파일 경로",
+      "description": "문서 볼트의 _ai/STATUS.md 경로 (frontmatter의 phase·updated 를 읽습니다)",
+      "default": ""
+    }
+  }
+}

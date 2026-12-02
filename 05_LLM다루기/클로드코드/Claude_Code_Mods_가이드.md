@@ -1,6 +1,6 @@
 # Claude Code Mods 가이드 (만들기·보관·3가지 활용)
 
-> 요약: Claude Code의 Mods(내 코드로 화면·명령어·도구 호출·모델 요청을 바꾸는 플러그인)를 말로 만들고, 저장소에 보관해 어느 PC에서든 켜는 방법. 세션 간 인수인계(relay)·대시보드·싼 모델 우회(thrifty) 제작 프롬프트 포함. | 언제: "모드 만들어줘", "Claude Code 화면에 패널/상태줄", "세션끼리 넘겨주기", "쉬운 요청은 haiku로" | 키워드: mods, plugin-authoring, register.js, --plugin-dir, --safe-mode, relay, dashboard, thrifty | 관련 스킬: plugin-authoring(Claude Code 내장) | 출처: Online_Techtree PDF `Claude_Code_Mods_guide.pdf`(7쪽), 공식 문서 https://code.claude.com/docs/en/plugins/mods/overview | 갱신: 2026-12-01
+> 요약: Claude Code의 Mods(내 코드로 화면·명령어·도구 호출·모델 요청을 바꾸는 플러그인)를 말로 만들고, 저장소에 보관해 어느 PC에서든 켜는 방법. 세션 간 인수인계(relay)·대시보드·싼 모델 우회(thrifty) 제작 프롬프트 포함. | 언제: "모드 만들어줘", "Claude Code 화면에 패널/상태줄", "세션끼리 넘겨주기", "쉬운 요청은 haiku로" | 키워드: mods, plugin-authoring, register.js, --plugin-dir, --safe-mode, relay, dashboard, thrifty | 관련 스킬: plugin-authoring(Claude Code 내장) | 출처: Online_Techtree PDF `Claude_Code_Mods_guide.pdf`(7쪽), 공식 문서 https://code.claude.com/docs/en/plugins/mods/overview | 갱신: 2026-12-02
 
 ## 0. 먼저 알아둘 것 (어디서 되나)
 
@@ -152,7 +152,12 @@ PDF의 3가지 아이디어를 내 환경에 맞게 다시 쓴 요청문이다. 
 
 ## 8. 분석 한계
 
-- 3개 모드는 실제로 만들어 돌려 보지 않았다(정리한 환경이 Claude Code가 아니었음). Claude Code에서 처음 만들 때 동작을 확인하고, 되면 이 문서 5장에 "확인됨"과 `plugins/my-mods/` 경로를 적는다.
+- **2026-12-02 제작됨** (데스크톱 앱 Code 탭, 엔진 2.1.330): `plugins/my-mods/`에 `relay`·`dashboard`·`thrifty` + 프로젝트 전용 `enjoytrip-status`. 4개 모두 `claude plugin validate` 통과·`claude plugin test` 통과(2·2·5·3개). 실제 세션 화면 동작은 아직 미확인.
+  - `/dashboard`는 Claude Code 내장 이름이라 등록이 거절된다 → 모드 명령은 **`/dash`**.
+  - `relay`는 세션 목록을 `ListAgents` 도구로 가져오고 `$.session.send`로 보낸다. 보내기 전 `$.ui.ask` 확인 창 필수.
+  - `thrifty`는 `agent.spawn` 훅으로 서브에이전트 `model`만 haiku로 바꾼다(메인 대화는 안 거침). 세션이 서브에이전트 모델을 강제하면 안 바뀐다.
+  - `enjoytrip-status`는 설정 `statusPath`(볼트 `_ai/STATUS.md` 경로)를 PC마다 지정해야 한다. 공개 저장소라 기본값을 비워 둠. 지정: `~/.claude/settings.json`의 `pluginConfigs`.
+  - PATH의 `claude`가 2.1.287 미만이면 `plugin test`가 없다. 데스크톱 앱의 `%LOCALAPPDATA%\Claude-Data\*\claude-code\<버전>\*\claude.exe`로 돌린다.
 - PDF 7쪽은 유료 스킬팩 광고라 정리하지 않았다.
 - PDF 원본: `[Drive]/05_LLM다루기/클로드코드/Claude_Code_Mods_guide.pdf` (2026-12-01 업로드).
 
