@@ -1,6 +1,6 @@
 # AI 연결 설정 · 가이드를 자동으로 보게 하기
 
-> 요약: Claude 앱과 Claude Code가 작업 전에 GitHub `Lee-MJ01/ai-guide`의 `index.md`를 먼저 보도록 넣는 설정 문구와 위치. | 언제: 새 PC, 새 계정, 새 프로젝트 세팅 | 갱신: 2026-11-20
+> 요약: Claude 앱·Claude Code·ChatGPT·Codex가 작업 전에 GitHub `Lee-MJ01/ai-guide`의 `index.md`를 먼저 보도록 넣는 설정 문구와 위치. | 언제: 새 PC, 새 계정, 새 프로젝트 세팅 | 갱신: 2026-12-02
 
 AI는 이 가이드를 스스로 찾아오지 않는다. 아래 문구를 한 번 넣어 두어야 "요청 → index.md 확인" 흐름이 자동으로 돌아간다.
 
@@ -41,3 +41,16 @@ PDF·zip 같은 큰 파일과 비밀 설정은 Google Drive "AI_공통_작업_�
 
 - Claude 앱: "자소서 첨삭해 줘"라고 했을 때 `01_취업준비/index.md`를 먼저 여는지 본다.
 - Claude Code: 새 세션에서 `/memory`로 CLAUDE.md에 문구가 들어갔는지 확인한다.
+
+## 4. ChatGPT와 Codex 연결
+
+ChatGPT 설정 → 개인 맞춤 설정 → 사용자 지정 지침에서 ChatGPT와 Codex 항목을 각각 편집한다. 기존 지침 끝에 다음 문구를 추가한다. ChatGPT 입력란이 부족하면 첫 문장만 사용한다.
+
+```text
+반복 작업은 https://raw.githubusercontent.com/Lee-MJ01/ai-guide/master/index.md 의 목차·스킬을 따라 진행해주세요.
+해당 폴더 목차와 관련 문서 1~2개를 읽고, 개인 스킬은 plugins/my-skills/skills/<이름>/SKILL.md의 절차를 현재 사용 가능한 도구로 수행한다. 필요한 자료만 Drive의 AI_공통_작업_가이드에서 찾는다. 간단한 질문은 바로 답한다.
+```
+
+Codex 계정 입력란의 적용 대상은 데스크톱·웹의 Codex Cloud 채팅이다. 로컬 Codex CLI에서는 같은 문구를 `$CODEX_HOME/AGENTS.md`(기본 `~/.codex/AGENTS.md`) 끝에 추가하고 새 세션을 연다. 로컬 클론이 있으면 저장소 운영 규칙에 따라 최신화해 읽고, 클론을 사용할 수 없으면 GitHub 연결이나 위 원문 주소로 읽는다. 저장소 루트의 AGENTS.md만으로는 다른 프로젝트의 로컬 세션을 설정할 수 없다.
+
+새 세션에서 “내 Java 알고리즘 풀이를 리뷰할 때 어떤 문서를 쓰는지 경로와 첫 요약 줄을 알려줘”라고 요청해 실제 원문에 접근하는지 확인한다.
