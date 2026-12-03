@@ -28,9 +28,9 @@
 
 | 이런 요청이면 | 먼저 볼 곳 | 쓸 스킬·플러그인 |
 | --- | --- | --- |
-| 공고 선별 → 기업분석 → 자소서 키워드·초안 한 번에, 자소서 폴더 상태 정리 | `01_취업준비/지원_파이프라인_가이드.md` | kr-job-pipeline |
+| 공고 선별 → 기업분석 → 자소서 키워드·개조식 한 번에, 자소서 폴더 상태 정리 | `01_취업준비/지원_파이프라인_가이드.md` | kr-job-pipeline |
 | 채용공고 고르기, 기업·직무 분석 | `01_취업준비/index.md` | kr-company-research |
-| 자소서 작성·첨삭, AI 티 지우기 | `01_취업준비/index.md` | kr-cover-letter, korean-skills(humanizer) |
+| 자소서 개조식 정리·첨삭, AI 티 지우기 | `01_취업준비/index.md` | kr-cover-letter, korean-skills(humanizer) |
 | 면접 준비 | `01_취업준비/면접준비_가이드.md` | kr-company-research |
 | Java 알고리즘 코드 리뷰 | `02_개발학습/Java_알고리즘_코드리뷰_가이드.md` | — |
 | 프로젝트 코드 분석, Claude Code 개발 세팅 | `02_개발학습/index.md` | ECC |
