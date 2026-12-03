@@ -1,6 +1,6 @@
 # 05_LLM다루기 · 인덱스
 
-> 요약: LLM 도구·에이전트 구성·원격 제어·무료 API 등 AI 활용 환경 자료. | 갱신: 2026-11-22
+> 요약: LLM 도구·에이전트 구성·원격 제어·무료 API 등 AI 활용 환경 자료. | 갱신: 2026-12-03
 
 | 문서·폴더 | 언제 연다 | 같이 쓰는 것 |
 | --- | --- | --- |
@@ -11,6 +11,7 @@
 | `Jev-TypeSafe-AI-초고속-판단모델.md` | 문장 대신 판단값만 주는 분류·판단 모델 | — |
 | `Basic-Memory_AI공용노트_MCP.md` | 여러 AI가 같은 기억 노트를 쓰게 하는 MCP 세팅 (세션 이어가기). 프로젝트 저장소 안에서 이어가기는 `02_개발학습/Obsidian_개발팀_프로젝트_가이드.md` 9장 | basic-memory MCP |
 | `에이전트_하나_매뉴얼_운영법.md` | 에이전트를 늘리지 않고 작업별 매뉴얼(=스킬)·툴박스·검증 목록으로 운영하기 | skill-creator |
+| [Codex·Claude Code 세션 포크와 병렬 작업](클로드코드/Codex_Claude_세션_포크와_병렬_작업_가이드.md) | 같은 대화에서 대안을 포크하거나, 독립 과제를 위임하고 결과를 모을 때 | Codex 서브에이전트, Claude Code 서브에이전트·Agent Teams |
 | `Agent-Reach_웹수집_CLI.md` | Claude Code가 유튜브 자막·레딧·GitHub를 직접 검색·읽게 하는 CLI | youtube-watch와 나눠 씀 |
 | `MULTI_AGENT_GATEWAY_BUILD.md` | 주 에이전트 + 저비용 보조 모델(OmniRoute) 구현 요청서. 에이전트에 그대로 전달용 | — |
 | `FreeLLMAPI-Sync/index.md` | 무료 LLM 통합 API 설정 파일 안내 (파일 자체는 `[Drive]`) | freellmapi |

@@ -1,6 +1,6 @@
 # AI 공통 작업 가이드 · 루트 인덱스
 
-> 요약: 모든 AI 작업의 출발점. 요청을 보고 아래 표에서 폴더를 고른 뒤, 그 폴더의 `index.md`만 열어 문서를 찾는다. | 갱신: 2026-12-01
+> 요약: 모든 AI 작업의 출발점. 요청을 보고 아래 표에서 폴더를 고른 뒤, 그 폴더의 `index.md`만 열어 문서를 찾는다. | 갱신: 2026-12-03
 
 - **원본(글):** GitHub `Lee-MJ01/ai-guide` (로컬 클론 `~/ai-guide`)
 - **자료 보관소(큰 파일·비밀):** Google Drive `내 드라이브/AI_공통_작업_가이드/` — 문서에서는 `[Drive]/경로`로 표기
@@ -41,6 +41,7 @@
 | AI 뉴스 요약, 여행 일정 | `03_조사계획/index.md` | — |
 | 사진 편집, 영상 제작 | `04_콘텐츠제작/index.md` | hyperframes(설치된 PC만) |
 | LLM 도구·에이전트·Claude Code 활용법 | `05_LLM다루기/index.md` | freellmapi, duel-chat |
+| 대화 포크, 서브에이전트 병렬 작업·결과 취합 | [05_LLM다루기/index.md](05_LLM다루기/index.md)의 세션 포크와 병렬 작업 가이드 | Codex·Claude Code 내장 기능 |
 | AI 바꿔도 작업 기억 이어가기 (개인 대화 기억) | `05_LLM다루기/Basic-Memory_AI공용노트_MCP.md` | basic-memory MCP |
 | Claude Code 모드(Mods) 만들기·켜기: 패널, `/명령어`, 세션끼리 넘기기, 쉬운 요청 haiku로 | `05_LLM다루기/클로드코드/Claude_Code_Mods_가이드.md` | plugin-authoring(Claude Code 내장) |
 | 스킬·플러그인 찾기, 새 PC 세팅 | `06_스킬_플러그인/index.md` | — |
