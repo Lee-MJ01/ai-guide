@@ -4,6 +4,7 @@
 
 | 문서·폴더 | 언제 연다 | 같이 쓰는 것 |
 | --- | --- | --- |
+| [Chrome DevTools MCP 자동 연결](../06_스킬_플러그인/Chrome_DevTools_MCP_자동연결_가이드.md) | 기존 Chrome 탭에서 콘솔·API 오류를 확인할 때 | 로컬 Codex |
 | `AI-브라우저-업무자동화.md` | 로그인된 브라우저를 AI가 조작하는 방식, 정지 지점 설계 | — |
 | `스마트폰-AI-원격제어.md` | 폰으로 Claude Code·Codex 이어서 지시 (`/remote-control`) | — |
 | `GPT-Astra-개발환경-연동도구-3종.md` | Context7·GPT Researcher·LangGraph로 코딩 에이전트 환경 보강 | — |
