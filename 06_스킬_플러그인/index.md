@@ -10,7 +10,7 @@
 
 | 문서·폴더 | 언제 연다 |
 | --- | --- |
-| [Chrome DevTools MCP 자동 연결](Chrome_DevTools_MCP_자동연결_가이드.md) | 로그인한 Chrome 탭을 로컬 Codex로 점검하고 연결을 검증할 때 |
+| [Chrome DevTools MCP 자동 연결](Chrome_DevTools_MCP_자동연결_가이드.md) | 로그인한 Chrome 탭을 로컬 Codex·Claude Code로 점검하고 연결을 검증할 때 |
 | `스킬_플러그인_레지스트리.md` | 작업에 맞는 스킬·플러그인 찾기, 설치 명령 확인 (항상 여기부터) |
 | `컴퓨터별_설치현황.md` | 이 PC에 무엇이 깔려 있는지 확인·기록 |
 | `새_PC_세팅_체크리스트.md` | 새 PC나 포맷 후 한 번에 세팅 |
