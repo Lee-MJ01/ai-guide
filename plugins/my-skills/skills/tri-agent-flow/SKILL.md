@@ -151,6 +151,7 @@ codex exec -s read-only -m <검토 모델> -c model_reasoning_effort="high" "doc
 
 ## 출처와 한계
 
+- 전체 안내(환경별 사용법·설치·문제 해결): ai-guide `05_LLM다루기/3AI_분업_가이드.md`. Claude가 아닌 AI가 이 스킬을 지휘하면 "Claude" 단계는 `claude -p "<요청>" --model opus`로 넘긴다
 - 분업 구조: 프롬왓(@prompt_what) 인스타그램 게시물 슬라이드 6 "설계·구현·검토 분업" (2026-12-04) https://www.instagram.com/p/DghHMGZEc13/
 - `agy -p` 사용법·약관: ai-guide `05_LLM다루기/클로드코드/Claude_Code에서_Gemini_호출_Antigravity_CLI.md`
 - `codex exec`·`codex review`: OpenAI Codex 문서 Non-interactive mode (2026-12 확인)

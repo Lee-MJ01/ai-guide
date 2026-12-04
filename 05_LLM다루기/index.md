@@ -10,6 +10,7 @@
 | `GPT-Astra-개발환경-연동도구-3종.md` | Context7·GPT Researcher·LangGraph로 코딩 에이전트 환경 보강 | — |
 | `Jev-TypeSafe-AI-초고속-판단모델.md` | 문장 대신 판단값만 주는 분류·판단 모델 | — |
 | `Basic-Memory_AI공용노트_MCP.md` | 여러 AI가 같은 기억 노트를 쓰게 하는 MCP 세팅 (세션 이어가기). 프로젝트 저장소 안에서 이어가기는 `02_개발학습/Obsidian_개발팀_프로젝트_가이드.md` 9장 | basic-memory MCP |
+| `3AI_분업_가이드.md` | Claude·Gemini·Codex 분업(개발 설계·구현·검토, 자소서 기업분석·작성·검토), 단계별 모델, 어느 AI·PC에서든 같은 스킬 쓰기, 설치·로그인 | tri-agent-flow, kr-cover-letter-trio |
 | `에이전트_하나_매뉴얼_운영법.md` | 에이전트를 늘리지 않고 작업별 매뉴얼(=스킬)·툴박스·검증 목록으로 운영하기 | skill-creator |
 | [Codex·Claude Code 세션 포크와 병렬 작업](클로드코드/Codex_Claude_세션_포크와_병렬_작업_가이드.md) | 같은 대화에서 대안을 포크하거나, 독립 과제를 위임하고 결과를 모을 때 | Codex 서브에이전트, Claude Code 서브에이전트·Agent Teams |
 | `Agent-Reach_웹수집_CLI.md` | Claude Code가 유튜브 자막·레딧·GitHub를 직접 검색·읽게 하는 CLI | youtube-watch와 나눠 씀 |

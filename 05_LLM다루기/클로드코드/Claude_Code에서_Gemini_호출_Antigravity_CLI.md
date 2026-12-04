@@ -42,7 +42,7 @@ agy -p "src/foo.ts에 X 기능 구현" --model <슬러그> --output-format json 
 - 이어서 지시: `--continue`(`-c`) 또는 `--conversation <ID>`.
 - 헤드리스에는 확인 창이 없어 승인 안 된 도구 작업은 막힌다(종료 코드는 0, stderr에 안내). 필요한 명령만 설정 파일 `permissions.allow`에 넣는다. `--dangerously-skip-permissions`는 쓰지 않는다.
 
-**4. 분업 예시 (선택):** Claude 설계 → Gemini 구현 → Codex 검토. 같은 작성자의 인스타 게시물(https://www.instagram.com/p/DghHMGZEc13/) 슬라이드 6이 이 구조를 "세 AI가 각자 구독 한도 안에서 일해 한 곳이 바닥나도 이어 간다"는 이유로 소개한다. 판정 기준·파일 인계·검토 라운드·대체 배치까지 정리한 절차는 **tri-agent-flow 스킬**(`plugins/my-skills/skills/tri-agent-flow/SKILL.md`). Codex는 따로 설치·로그인 필요. 둘의 토론형 검증은 duel-chat 스킬 참고.
+**4. 분업 예시 (선택):** Claude 설계 → Gemini 구현 → Codex 검토. 같은 작성자의 인스타 게시물(https://www.instagram.com/p/DghHMGZEc13/) 슬라이드 6이 이 구조를 "세 AI가 각자 구독 한도 안에서 일해 한 곳이 바닥나도 이어 간다"는 이유로 소개한다. 판정 기준·파일 인계·검토 라운드·대체 배치까지 정리한 절차는 **tri-agent-flow 스킬**(`plugins/my-skills/skills/tri-agent-flow/SKILL.md`), 전체 안내는 `05_LLM다루기/3AI_분업_가이드.md`. Codex는 따로 설치·로그인 필요. 둘의 토론형 검증은 duel-chat 스킬 참고.
 
 **오류 대처**
 

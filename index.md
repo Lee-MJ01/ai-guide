@@ -12,6 +12,7 @@
 2. **요약 줄 먼저:** 모든 문서는 맨 위 `> 요약:` 줄에 목적·언제·키워드가 있다. 그 줄로 맞는 문서인지 판단하고, 맞을 때만 끝까지 읽는다.
 3. **스킬·플러그인 우선:** 작업에 맞는 스킬이나 플러그인이 있는지 `06_스킬_플러그인/index.md`에서 확인한다.
    - 지금 PC에 있으면 바로 쓴다. (Claude 앱: 사용 가능한 스킬 목록 / Claude Code: `claude plugin list`, `claude mcp list`)
+   - **Claude가 아닌 AI(Codex·Gemini·Cursor 등):** 스킬 이름이 나오면 `plugins/my-skills/skills/<이름>/SKILL.md`를 끝까지 읽고 그대로 따른다. 여러 AI 분업 스킬은 `05_LLM다루기/3AI_분업_가이드.md` 3장.
    - 없으면 설치 명령을 사용자에게 보여 주고 승인을 받은 뒤 설치한다. 설치 후 `06_스킬_플러그인/컴퓨터별_설치현황.md`에 기록하고 push한다.
 4. **열지 않는 파일:**
    - `[Drive]` 아래의 `.md` → 옛 안내문이다. GitHub 쪽 같은 경로를 본다.
@@ -45,7 +46,8 @@
 | AI 바꿔도 작업 기억 이어가기 (개인 대화 기억) | `05_LLM다루기/Basic-Memory_AI공용노트_MCP.md` | basic-memory MCP |
 | Claude Code 모드(Mods) 만들기·켜기: 패널, `/명령어`, 세션끼리 넘기기, 쉬운 요청 haiku로 | `05_LLM다루기/클로드코드/Claude_Code_Mods_가이드.md` | plugin-authoring(Claude Code 내장) |
 | 스킬·플러그인 찾기, 새 PC 세팅 | `06_스킬_플러그인/index.md` | find-skills(미설치) |
-| 무거운 개발 작업을 설계(Claude)·구현(Gemini)·검토(Codex)로 나눠 진행 | `05_LLM다루기/클로드코드/Claude_Code에서_Gemini_호출_Antigravity_CLI.md` | tri-agent-flow |
+| 무거운 개발 작업을 설계(Claude)·구현(Gemini)·검토(Codex)로 나눠 진행 | `05_LLM다루기/3AI_분업_가이드.md` | tri-agent-flow |
+| 자소서를 기업분석(Gemini)·작성(Claude)·검토(Codex)로 나눠 진행 | `05_LLM다루기/3AI_분업_가이드.md` | kr-cover-letter-trio |
 | Claude Code에서 Gemini에게 작업 맡기기 | `05_LLM다루기/클로드코드/Claude_Code에서_Gemini_호출_Antigravity_CLI.md` | Antigravity CLI(`agy -p`) |
 | 앱 화면(MVP)을 Figma 디자인 시스템으로 | `07_디자인/index.md` | Figma 커넥터 |
 | 영상·링크·PDF를 가이드에 정리해 넣기 | `00_공통기준/새_자료_정리_규칙.md` | ai-guide-intake |
