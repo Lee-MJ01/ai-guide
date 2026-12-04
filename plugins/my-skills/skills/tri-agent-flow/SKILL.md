@@ -30,7 +30,29 @@ description: "무거운 개발 작업(새 기능, 여러 파일 수정, 리팩�
 1. **실행 환경:** 셸이 있는 곳(Claude Code, 또는 기기 셸 `device_bash`가 연결된 세션)에서만 끝까지 돈다. 셸이 없는 일반 채팅이면 2장 설계까지만 하고, PLAN.md와 아래 명령을 사용자에게 넘긴다.
 2. **도구 확인:** `agy --version`, `codex --version`. 처음이면 로그인은 사람이 직접 한다(터미널에서 `agy` → Google 로그인, `codex` → ChatGPT 로그인). 없거나 한도 초과면 6장 대체 배치.
 3. **체크포인트:** `git status`가 깨끗한지 확인하고, 새 브랜치 `flow/<slug>`를 만든다. 남이 만든 미커밋 변경이 있으면 손대지 말고 사용자에게 묻는다.
-4. **작업 폴더:** `docs/_ai/tasks/YYYY-MM-DD-<slug>/`. obsidian-project-flow 볼트가 있으면 그 `_ai/` 아래를 쓰고, STATUS.md의 "지금 하는 일"에 이 폴더를 링크한다.
+4. **모델 확인:** 1.5장 표대로 단계별 모델을 정한다. 처음이면 `agy models`로 쓸 수 있는 Gemini 슬러그를 확인한다.
+5. **작업 폴더:** `docs/_ai/tasks/YYYY-MM-DD-<slug>/`. obsidian-project-flow 볼트가 있으면 그 `_ai/` 아래를 쓰고, STATUS.md의 "지금 하는 일"에 이 폴더를 링크한다.
+
+## 1.5 단계별 모델 지정
+
+정하는 순서: **사용자 요청 > 프로젝트 `AGENTS.md`의 `models:` 줄(8장) > 아래 기본값.** 모델 이름은 자주 바뀌므로 스킬에 고정하지 않고, 실제로 쓴 모델과 강도를 BUILD_LOG 맨 위에 적는다.
+
+| 단계 | 지정 방법 | 기본값 |
+| --- | --- | --- |
+| 설계 (Claude) | Claude Code `/model <이름>` 또는 실행 시 `claude --model <이름>` | 지금 세션 모델. 설계 선택지가 많거나 큰 작업이면 Opus급으로 바꾸자고 한 줄 제안 |
+| 구현 (Gemini) | `agy -p ... --model <슬러그>` | `agy models` 목록의 Pro급 최신. 반복·단순 단위(테스트 보일러플레이트, 이름 변경 등)는 Flash급 |
+| 검토 (Codex) | `codex exec -m <모델> -c model_reasoning_effort="high"` 또는 프로필 `--profile flow-review` | 최신 기본 코딩 모델 + 추론 강도 `high`. 보안·동시성·데이터 변경이면 `xhigh` |
+| 재검토 (5장 3단계) | 위와 같고 강도만 조정 | 강도 `medium` |
+| 대체 검토 (Claude 서브에이전트) | 서브에이전트의 `model` 지정 | 설계 모델과 같은 급 |
+
+- `agy`는 모르는 슬러그를 주면 다른 모델로 바꾸지 않고 오류로 끝난다. 실패하면 `agy models`로 다시 확인한다.
+- Codex 추론 강도 값: `minimal | low | medium | high | xhigh`. 자주 쓰는 조합은 프로필 파일로 만든다. Codex 0.134 이후는 `~/.codex/flow-review.config.toml`(최상위 키만), 그 전 버전은 `config.toml`의 `[profiles.flow-review]` 표:
+  ```toml
+  # ~/.codex/flow-review.config.toml
+  model = "<검토용 모델>"
+  model_reasoning_effort = "high"
+  ```
+- 사용자가 "이번엔 구현을 Flash로", "검토는 xhigh로"처럼 말하면 그 작업에만 적용하고, "앞으로 계속"이라고 하면 프로젝트 `AGENTS.md`의 `models:` 줄을 고친다.
 
 ## 2. 설계 — Claude
 
@@ -59,7 +81,7 @@ agy models   # 처음 한 번, 쓸 모델 슬러그 확인
 agy -p "docs/_ai/tasks/<폴더>/PLAN.md를 읽고 작업 단위 U1만 구현해 줘.
 규칙: PLAN의 '범위 밖' 파일은 수정 금지. 계획과 다르게 해야 하면 멈추고 이유를 적어.
 끝나면 같은 폴더 BUILD_LOG.md에 'U1: 바꾼 파일 / 한 일 / 실행한 테스트와 결과 / 남은 문제'를 추가해." \
-  --model <슬러그> --output-format json --print-timeout 900s
+  --model <구현 슬러그> --output-format json --print-timeout 900s
 ```
 
 - 이어서 시킬 때는 `--continue`(`-c`)로 같은 대화를 잇는다.
@@ -73,9 +95,9 @@ agy -p "docs/_ai/tasks/<폴더>/PLAN.md를 읽고 작업 단위 U1만 구현해 
 
 ```bash
 # 방법 A: 기본 브랜치 대비 변경 검토 (옵션 이름은 codex review --help로 확인)
-codex review
+codex review --profile flow-review
 # 방법 B: 계획 대비 검토를 직접 지시 (exec는 기본이 read-only 샌드박스)
-codex exec -s read-only "docs/_ai/tasks/<폴더>/PLAN.md와 BUILD_LOG.md를 읽고, main 대비 이 브랜치의 변경을 검토해 줘.
+codex exec -s read-only -m <검토 모델> -c model_reasoning_effort="high" "docs/_ai/tasks/<폴더>/PLAN.md와 BUILD_LOG.md를 읽고, main 대비 이 브랜치의 변경을 검토해 줘.
 확인: PLAN 수용 기준 충족 여부, 버그·엣지 케이스, 보안, 범위 밖 변경, 빠진 테스트.
 각 지적에 [차단]/[권장]/[사소] 등급, 파일:줄, 근거, 고칠 방향을 적어. 코드는 수정하지 마." > docs/_ai/tasks/<폴더>/REVIEW.md
 ```
@@ -119,12 +141,13 @@ codex exec -s read-only "docs/_ai/tasks/<폴더>/PLAN.md와 BUILD_LOG.md를 읽�
 - 작업 기록: docs/_ai/tasks/<날짜-slug>/ PLAN.md · BUILD_LOG.md · REVIEW.md
 - 구현자는 PLAN의 '범위 밖'을 건드리지 않는다. 검토자는 코드를 고치지 않는다.
 - 구현한 모델은 같은 변경을 검토하지 않는다.
+- models: 설계=<Claude 모델> / 구현=<agy 슬러그>(단순 단위=<Flash급 슬러그>) / 검토=<Codex 모델>, effort=high
 <!-- /tri-agent-flow -->
 ```
 
 ## 9. 끝나고 보고 (3~5줄)
 
-무엇을 만들었는지 / 배치(대체 배치를 썼다면 이유) / 검토 지적 수용·거절 개수 / 남은 문제 / 브랜치·폴더 위치.
+무엇을 만들었는지 / 배치와 단계별 모델(대체 배치를 썼다면 이유) / 검토 지적 수용·거절 개수 / 남은 문제 / 브랜치·폴더 위치.
 
 ## 출처와 한계
 
