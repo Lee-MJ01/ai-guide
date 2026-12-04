@@ -1,6 +1,6 @@
 # AI 공통 작업 가이드 · 루트 인덱스
 
-> 요약: 모든 AI 작업의 출발점. 요청을 보고 아래 표에서 폴더를 고른 뒤, 그 폴더의 `index.md`만 열어 문서를 찾는다. | 갱신: 2026-12-03
+> 요약: 모든 AI 작업의 출발점. 요청을 보고 아래 표에서 폴더를 고른 뒤, 그 폴더의 `index.md`만 열어 문서를 찾는다. | 갱신: 2026-12-04
 
 - **원본(글):** GitHub `Lee-MJ01/ai-guide` (로컬 클론 `~/ai-guide`)
 - **자료 보관소(큰 파일·비밀):** Google Drive `내 드라이브/AI_공통_작업_가이드/` — 문서에서는 `[Drive]/경로`로 표기
@@ -30,7 +30,7 @@
 | --- | --- | --- |
 | 공고 선별 → 기업분석 → 자소서 키워드·개조식 한 번에, 자소서 폴더 상태 정리 | `01_취업준비/지원_파이프라인_가이드.md` | kr-job-pipeline |
 | 채용공고 고르기, 기업·직무 분석 | `01_취업준비/index.md` | kr-company-research |
-| 자소서 개조식 정리·첨삭, AI 티 지우기 | `01_취업준비/index.md` | kr-cover-letter, korean-skills(humanizer) |
+| 자소서 개조식 정리·첨삭, AI 티 지우기 | `01_취업준비/index.md` (구성 단위 AI 티는 `06_스킬_플러그인/휴먼스코프_scope_AI티_구성_스킬.md`) | kr-cover-letter, korean-skills(humanizer), scope(미설치) |
 | 면접 준비 | `01_취업준비/면접준비_가이드.md` | kr-company-research |
 | Java 알고리즘 코드 리뷰 | `02_개발학습/Java_알고리즘_코드리뷰_가이드.md` | — |
 | 프로젝트 코드 분석, Claude Code 개발 세팅 | `02_개발학습/index.md` | ECC |
@@ -44,7 +44,8 @@
 | 대화 포크, 서브에이전트 병렬 작업·결과 취합 | [05_LLM다루기/index.md](05_LLM다루기/index.md)의 세션 포크와 병렬 작업 가이드 | Codex·Claude Code 내장 기능 |
 | AI 바꿔도 작업 기억 이어가기 (개인 대화 기억) | `05_LLM다루기/Basic-Memory_AI공용노트_MCP.md` | basic-memory MCP |
 | Claude Code 모드(Mods) 만들기·켜기: 패널, `/명령어`, 세션끼리 넘기기, 쉬운 요청 haiku로 | `05_LLM다루기/클로드코드/Claude_Code_Mods_가이드.md` | plugin-authoring(Claude Code 내장) |
-| 스킬·플러그인 찾기, 새 PC 세팅 | `06_스킬_플러그인/index.md` | — |
+| 스킬·플러그인 찾기, 새 PC 세팅 | `06_스킬_플러그인/index.md` | find-skills(미설치) |
+| Claude Code에서 Gemini에게 작업 맡기기 | `05_LLM다루기/클로드코드/Claude_Code에서_Gemini_호출_Antigravity_CLI.md` | Antigravity CLI(`agy -p`) |
 | 앱 화면(MVP)을 Figma 디자인 시스템으로 | `07_디자인/index.md` | Figma 커넥터 |
 | 영상·링크·PDF를 가이드에 정리해 넣기 | `00_공통기준/새_자료_정리_규칙.md` | ai-guide-intake |
 | 이 가이드 자체를 고치기·정리하기 | `00_공통기준/저장소_운영_규칙.md` | — |
