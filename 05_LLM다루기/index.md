@@ -15,7 +15,7 @@
 | `Agent-Reach_웹수집_CLI.md` | Claude Code가 유튜브 자막·레딧·GitHub를 직접 검색·읽게 하는 CLI | youtube-watch와 나눠 씀 |
 | `MULTI_AGENT_GATEWAY_BUILD.md` | 주 에이전트 + 저비용 보조 모델(OmniRoute) 구현 요청서. 에이전트에 그대로 전달용 | — |
 | `FreeLLMAPI-Sync/index.md` | 무료 LLM 통합 API 설정 파일 안내 (파일 자체는 `[Drive]`) | freellmapi |
-| `클로드코드/Claude_Code에서_Gemini_호출_Antigravity_CLI.md` | Claude Code가 `agy -p`로 Gemini에게 작업 위임 (약관 허용 범위, 설치·로그인·오류) | duel-chat |
+| `클로드코드/Claude_Code에서_Gemini_호출_Antigravity_CLI.md` | Claude Code가 `agy -p`로 Gemini에게 작업 위임 (약관 허용 범위, 설치·로그인·오류). 설계·구현·검토 3단 분업은 tri-agent-flow 스킬 | duel-chat, tri-agent-flow |
 | `클로드코드/Claude_Code_Mods_가이드.md` | Claude Code에 패널·명령어·세션 간 인수인계·싼 모델 우회를 모드로 추가 (Claude Code에서만 동작) | plugin-authoring(내장) |
 | `클로드코드/index.md` | Claude Code 활용 노하우 PDF 목록 (PDF는 `[Drive]`), 외부 무료 가이드 모음(게으른 빌더 89편) | — |
 

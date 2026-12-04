@@ -1,6 +1,6 @@
 # Claude Code에서 Gemini에게 일 맡기기 · Antigravity CLI(`agy -p`)
 
-> 요약: 구글 Antigravity 약관이 다른 에이전트에서 Antigravity CLI를 도구·서브에이전트로 부르는 것을 허용하므로, Claude Code가 `agy -p`(헤드리스)로 Gemini에게 구현 등 일부 작업을 위임하는 방법. 설치·로그인·금지 사항·오류 대처. | 언제: Claude 사용량을 아끼거나 두 번째 모델 의견이 필요할 때, Claude 설계 → Gemini 구현 → Codex 검토 분업 | 키워드: Antigravity, agy, Gemini, 헤드리스, 서브에이전트, 멀티 모델 | 관련 스킬: duel-chat(Claude vs Codex), freellmapi | 출처: https://free.promptwhatstudio.com/claude-gemini-agy | 갱신: 2026-12-04
+> 요약: 구글 Antigravity 약관이 다른 에이전트에서 Antigravity CLI를 도구·서브에이전트로 부르는 것을 허용하므로, Claude Code가 `agy -p`(헤드리스)로 Gemini에게 구현 등 일부 작업을 위임하는 방법. 설치·로그인·금지 사항·오류 대처. | 언제: Claude 사용량을 아끼거나 두 번째 모델 의견이 필요할 때, Claude 설계 → Gemini 구현 → Codex 검토 분업 | 키워드: Antigravity, agy, Gemini, 헤드리스, 서브에이전트, 멀티 모델 | 관련 스킬: tri-agent-flow(3단 분업), duel-chat(Claude vs Codex), freellmapi | 출처: https://free.promptwhatstudio.com/claude-gemini-agy | 갱신: 2026-12-04
 
 ## 정보
 
@@ -42,7 +42,7 @@ agy -p "src/foo.ts에 X 기능 구현" --model <슬러그> --output-format json 
 - 이어서 지시: `--continue`(`-c`) 또는 `--conversation <ID>`.
 - 헤드리스에는 확인 창이 없어 승인 안 된 도구 작업은 막힌다(종료 코드는 0, stderr에 안내). 필요한 명령만 설정 파일 `permissions.allow`에 넣는다. `--dangerously-skip-permissions`는 쓰지 않는다.
 
-**4. 분업 예시 (선택):** Claude 설계 → Gemini 구현 → Codex 검토. Codex는 따로 설치·로그인 필요. 둘의 토론형 검증은 duel-chat 스킬 참고.
+**4. 분업 예시 (선택):** Claude 설계 → Gemini 구현 → Codex 검토. 같은 작성자의 인스타 게시물(https://www.instagram.com/p/DghHMGZEc13/) 슬라이드 6이 이 구조를 "세 AI가 각자 구독 한도 안에서 일해 한 곳이 바닥나도 이어 간다"는 이유로 소개한다. 판정 기준·파일 인계·검토 라운드·대체 배치까지 정리한 절차는 **tri-agent-flow 스킬**(`plugins/my-skills/skills/tri-agent-flow/SKILL.md`). Codex는 따로 설치·로그인 필요. 둘의 토론형 검증은 duel-chat 스킬 참고.
 
 **오류 대처**
 

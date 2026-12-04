@@ -1,7 +1,7 @@
 {
   "name": "my-skills",
-  "version": "1.3.2",
-  "description": "Lee-MJ01의 개인 스킬 9종: ai-guide-intake, kr-job-pipeline, kr-cover-letter, kr-company-research, youtube-watch, pdf-drive-analyzer, freellmapi, duel-chat, obsidian-project-flow",
+  "version": "1.4.0",
+  "description": "Lee-MJ01의 개인 스킬 10종: ai-guide-intake, kr-job-pipeline, kr-cover-letter, kr-company-research, youtube-watch, pdf-drive-analyzer, freellmapi, duel-chat, obsidian-project-flow, tri-agent-flow",
   "author": {
     "name": "Lee-MJ01"
   }
