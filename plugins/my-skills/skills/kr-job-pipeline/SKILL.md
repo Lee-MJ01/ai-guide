@@ -12,6 +12,7 @@ description: 취업 지원 준비를 공고 선별(자소설닷컴·잡코리아
 - 소재 선택·개조식 작성·검토 → `kr-cover-letter` (Step 3~5)
 - 유튜브·릴스 영상 → `youtube-watch`
 - PDF(직무기술서·설명회 자료) → `pdf-drive-analyzer`
+- 3AI 분업(기업분석 Gemini · 작성 Claude · 검토 Codex)으로 하라고 하면 → `kr-cover-letter-trio` (이 스킬의 파일 위치·형식·상태 규칙은 그대로 쓴다)
 
 ## 0. 위치와 접근
 

@@ -28,7 +28,7 @@
 
 | 이런 요청이면 | 먼저 볼 곳 | 쓸 스킬·플러그인 |
 | --- | --- | --- |
-| 공고 선별 → 기업분석 → 자소서 키워드·개조식 한 번에, 자소서 폴더 상태 정리 | `01_취업준비/지원_파이프라인_가이드.md` | kr-job-pipeline |
+| 공고 선별 → 기업분석 → 자소서 키워드·개조식 한 번에, 자소서 폴더 상태 정리 | `01_취업준비/지원_파이프라인_가이드.md` | kr-job-pipeline (3AI 분업은 kr-cover-letter-trio) |
 | 채용공고 고르기, 기업·직무 분석 | `01_취업준비/index.md` | kr-company-research |
 | 자소서 개조식 정리·첨삭, AI 티 지우기 | `01_취업준비/index.md` (구성 단위 AI 티는 `06_스킬_플러그인/휴먼스코프_scope_AI티_구성_스킬.md`) | kr-cover-letter, korean-skills(humanizer), scope(미설치) |
 | 면접 준비 | `01_취업준비/면접준비_가이드.md` | kr-company-research |
@@ -63,7 +63,7 @@
 | `05_LLM다루기/` | LLM 도구, 에이전트, 원격제어, 기억(MCP), FreeLLMAPI·Claude Code 자료 목록 |
 | `06_스킬_플러그인/` | 스킬·플러그인 레지스트리, 컴퓨터별 설치 현황, 새 PC 세팅 |
 | `07_디자인/` | UI/UX, Figma 디자인 시스템 |
-| `plugins/my-skills/` | 내가 만든 스킬 10종 원문 (Claude Code 마켓플레이스 형식) |
+| `plugins/my-skills/` | 내가 만든 스킬 11종 원문 (Claude Code 마켓플레이스 형식) |
 | `scripts/` | 설치 스크립트 (`install-ecc.cmd`) |
 | `tools/index.md` | Drive에 있는 스킬 실행용 도구(`pdf_ingest.py`, `_pdf_cache`) 사용법 |
 | `_정리대기.md` | 접근 못 한 링크, md로 안 바꾼 Drive PDF 목록. 사용자가 "정리 대기 처리해 줘"라고 할 때만 연다 |
