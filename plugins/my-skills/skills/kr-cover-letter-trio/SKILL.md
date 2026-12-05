@@ -138,7 +138,7 @@ ai-guide에서 아래 두 문서의 해당 절만 읽는다(로컬 클론 `git p
 
 ### 2-2. 작성
 
-kr-job-pipeline Step 3(키워드), Step 4(개조식)와 kr-cover-letter Step 3~5를 그대로 따른다. 1-4에서 채운 매핑표와 4장 소재 후보를 근거로 쓴다.
+kr-job-pipeline Step 3(키워드), Step 4(개조식)와 kr-cover-letter Step 3~5를 그대로 따른다. 1-7에서 채운 매핑표와 4장 소재 후보, 사실검증 `일치` 회사 사실만 근거로 쓴다.
 
 ### 2-3. AI 티 점검 (개조식을 저장하기 전에)
 
