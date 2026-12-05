@@ -1,13 +1,13 @@
 # 3AI 분업 가이드 · Claude · Gemini · Codex
 
-> 요약: 무거운 개발 작업과 자소서 준비를 Claude·Gemini(Antigravity `agy`)·Codex에 나눠 맡기는 방법. 역할표, 단계별 모델, 어느 AI·어느 PC에서든 같은 스킬을 쓰는 법, 설치·로그인, 인계 파일, 문제 해결. | 언제: "플로우로 해 줘", "자소서 분업으로", 새 PC에서 분업 세팅, Claude가 아닌 AI가 이 스킬을 따라야 할 때 | 키워드: 3AI, 분업, 설계 구현 검토, agy, codex exec, 모델 지정, 멀티 에이전트 | 관련 스킬: tri-agent-flow, kr-cover-letter-trio, kr-job-pipeline, duel-chat | 출처: https://www.instagram.com/p/DghHMGZEc13/ (슬라이드 6), Antigravity·Codex 공식 문서 | 갱신: 2026-12-04
+> 요약: 무거운 개발 작업과 자소서 준비를 Claude·Gemini(Antigravity `agy`)·Codex에 나눠 맡기는 방법. 역할표, 단계별 모델, 어느 AI·어느 PC에서든 같은 스킬을 쓰는 법, 설치·로그인, 인계 파일, 문제 해결. | 언제: "플로우로 해 줘", "자소서 분업으로", 새 PC에서 분업 세팅, Claude가 아닌 AI가 이 스킬을 따라야 할 때 | 키워드: 3AI, 분업, 설계 구현 검토, agy, codex exec, 모델 지정, 멀티 에이전트 | 관련 스킬: tri-agent-flow, kr-cover-letter-trio, kr-job-pipeline, duel-chat | 출처: https://www.instagram.com/p/DghHMGZEc13/ (슬라이드 6), Antigravity·Codex 공식 문서 | 갱신: 2026-12-05
 
 ## 1. 두 가지 분업과 역할
 
 | 스킬 | 언제 | 1단계 | 2단계 | 3단계 | 반영 |
 | --- | --- | --- | --- | --- | --- |
 | `tri-agent-flow` | 무거운 개발 작업(새 기능, 파일 3개 이상, 리팩터링·마이그레이션, 설계 선택지 둘 이상) | 설계: Claude | 구현: Gemini | 검토: Codex | Claude 판정 → Gemini 수정 (최대 2라운드) |
-| `kr-cover-letter-trio` | 자소서 지원 준비를 나눠서 할 때 | 기업분석: Gemini | 키워드·개조식: Claude | 검토: Codex | Claude 판정·수정 → `_v2` (최대 2라운드) |
+| `kr-cover-letter-trio` | 자소서 지원 준비를 나눠서 할 때 | 기업분석: Gemini (출처 상세표, 막힌 사이트는 내 크롬 세션) → 사실검증: Codex | 키워드·개조식: Claude | 검토: Codex | Claude 판정·수정 → `_v2` (최대 2라운드) |
 
 공통 원칙 세 가지.
 1. **쓴(구현한) 모델은 자기 결과를 검토하지 않는다.** 도구가 없어 배치를 바꿔도 지킨다.
@@ -24,6 +24,7 @@
 | 개발 구현 (Gemini) | `agy models` 중 Pro급 최신, 단순 단위는 Flash급 | `agy -p ... --model <슬러그>` |
 | 개발 검토 (Codex) | 기본 코딩 모델 + 추론 `high` (보안·데이터면 `xhigh`) | `codex exec -m <모델> -c model_reasoning_effort="high"` 또는 `--profile flow-review` |
 | 자소서 기업분석 (Gemini) | **Pro 구독 최고 모델·최고 추론**: Gemini 4 Neon + Extra(xhigh) | `agy -p ... --model gemini-4-neon-xhigh` (또는 `--effort xhigh`) |
+| 자소서 기업분석 사실검증 (Codex) | 기본 설정 모델 + 실시간 웹 검색 | `codex exec -s read-only --search` (`-m`·`-c` 없이) |
 | 자소서 작성 (Claude) | **Opus 고정 시도** → 안 되면 세션 모델로 쓰되 Opus로 바꾸자고 제안 | Claude Code: Opus 서브에이전트에 작성 위임 / Claude 앱: 모델 메뉴 |
 | 자소서 검토 (Codex) | **기본 설정 모델** (모델·강도 지정 안 함) | `codex exec`에 `-m`·`-c`·`--profile` 없이 |
 
@@ -54,6 +55,13 @@
 | Codex CLI | `npm install -g @openai/codex` | `codex login`(ChatGPT 계정). `codex --version` |
 | Claude Code CLI (Claude가 아닌 AI가 지휘할 때만) | 공식 안내대로 설치 | `claude` 한 번 실행 → 로그인 |
 
+자소서 기업분석에서 막힌 사이트를 **내 크롬 세션**으로 열려면 (선택, PC마다 한 번):
+1. 크롬 `chrome://inspect/#remote-debugging`에서 원격 디버깅 켜기(작업 후 끄기). 크롬 144 이상.
+2. Gemini(agy): `~/.gemini/config/mcp_config.json`에 `chrome-devtools` 서버 추가 → `npx -y chrome-devtools-mcp@latest --autoConnect` (Windows는 `cmd.exe /d /c npx ...`). `agy` 안에서 `/mcp`로 확인. 헤드리스용으로 읽기 도구만 `permissions.allow`에 넣기
+3. Claude Code에서도 쓰려면 `06_스킬_플러그인/Chrome_DevTools_MCP_자동연결_가이드.md`의 등록 명령. Claude 앱이면 Claude in Chrome으로 충분
+4. 첫 연결 때 크롬의 디버깅 허용 창은 사용자가 승인
+- 크롬 세션에서는 읽기만 한다. 로그인 입력·클릭·폼 제출·쿠키 복사 금지.
+
 선택: 개발 검토용 Codex 프로필 (`~/.codex/flow-review.config.toml`)
 
 ```toml
@@ -70,7 +78,7 @@ model_reasoning_effort = "high"
 | 분업 | 위치 | 파일 |
 | --- | --- | --- |
 | 개발 | 프로젝트 `docs/_ai/tasks/YYYY-MM-DD-<slug>/` (Obsidian 볼트가 있으면 그 `_ai/` 아래) | `PLAN.md`(Claude) → `BUILD_LOG.md`(Gemini) → `REVIEW.md`(Codex) |
-| 자소서 | `[취준]\나의 자소서\<기업명>(작성중)\` 와 그 안 `_인계\` | `_인계/기업분석_요청.md` → 기업분석 파일 → 키워드·개조식 → `_인계/검토_브리프.md` → `<기업명>_검토결과.md` → `_개조식_v2.md` |
+| 자소서 | `[취준]\나의 자소서\<기업명>(작성중)\` 와 그 안 `_인계\`, 기업분석 폴더 | `_인계/기업분석_요청.md` → 기업분석 파일(8장 출처 상세표) → (막힌 출처) `_인계/수집자료/*.md` → `<기업명>_기업분석_사실검증.md` → 키워드·개조식 → `_인계/검토_브리프.md` → `<기업명>_검토결과.md` → `_개조식_v2.md` |
 
 **셸이 없을 때(수동 인계):** 지휘하는 AI가 요청 파일·브리프를 만들어 주면 사용자가 Gemini 앱(Deep Research, 최상위 모델 선택)이나 ChatGPT/Codex에 붙여 넣고 결과를 다시 넘긴다. 단계 결과 파일 머리에 `담당: <AI>(수동)`을 적는다.
 
@@ -89,6 +97,9 @@ model_reasoning_effort = "high"
 | `authentication required` | 사용자가 터미널에서 `agy` / `codex login` 실행 |
 | Codex `--profile`이 안 먹음 | 0.134 이후는 별도 파일 방식. 위 4장 참고 |
 | Codex가 Drive(G:) 파일을 못 읽음 | 원격 셸에 G:가 안 보일 수 있다. 로컬 임시 폴더로 복사해 `-C`로 넘기고 끝나면 정리 |
+| Gemini가 페이지를 못 엶(로그인·봇 차단) | 크롬 원격 디버깅이 켜져 있는지, agy `/mcp`에 chrome-devtools가 있는지 확인. 안 되면 Claude가 Claude in Chrome으로 열어 `_인계/수집자료/`에 발췌 저장 |
+| 크롬이 새 창으로 뜸 | 등록 인자에 `--autoConnect`가 빠짐 |
+| Codex가 로그인 필요한 출처를 확인 못 함 | 비대화형 Codex는 MCP 승인이 막힐 수 있다. 수집자료로 대조하고, 없으면 `확인불가` → 기업분석에서 `미확인` |
 | 한 도구의 한도 초과 | 각 SKILL.md의 대체 배치. 구현자 ≠ 검토자 유지 |
 | 검토가 끝없이 반복 | 최대 2라운드. 남은 [차단]은 사용자에게 쟁점으로 보여 준다 |
 
@@ -96,4 +107,5 @@ model_reasoning_effort = "high"
 
 - 2026-12-04: 개발 분업은 게시물 배치(설계 Claude · 구현 Gemini · 검토 Codex)를 기본으로 함. 처음 제안한 "구현 Codex · 검토 Gemini"는 대체 배치로 둠.
 - 2026-12-04: 자소서는 기업분석 Gemini(Pro 최고 성능), 작성 Claude(AI 티 기준: `06_스킬_플러그인/한국어_휴머나이저_korean-skills.md`, `06_스킬_플러그인/휴먼스코프_scope_AI티_구성_스킬.md`), 검토 Codex(기본 모델, 지원 상황·내 정보 브리프)로 정함.
+- 2026-12-05: 자소서 기업분석은 Gemini가 출처 상세표(문장별 [S번호], 위치·발췌·접근 방식)를 쓰고, Codex가 출처를 직접 열어 사실검증. 자소서에는 `일치` 사실만 쓴다. 막힌 사이트는 사용자 크롬 세션(Gemini는 chrome-devtools MCP, 대체로 Claude in Chrome)으로 읽기만.
 - 2026-12-04: 자소서 작성 모델은 세션 모델에 맡기지 않고 Opus 고정을 먼저 시도, 안 되면 바꾸자고 제안.

@@ -28,7 +28,7 @@
 | pdf-drive-analyzer | Python + `pip install pymupdf`, Google Drive 폴더 |
 | freellmapi | Docker Desktop, Google Drive 폴더 |
 | duel-chat | Codex CLI + 로컬 MCP 서버 `duel` 등록 |
-| tri-agent-flow, kr-cover-letter-trio | Antigravity CLI(`agy`) + Codex CLI 설치, 각각 사람이 직접 로그인. 설치 명령·프로필은 `05_LLM다루기/3AI_분업_가이드.md` 4장. 자소서는 Google Drive 데스크톱 앱도 필요 |
+| tri-agent-flow, kr-cover-letter-trio | Antigravity CLI(`agy`) + Codex CLI 설치, 각각 사람이 직접 로그인. 설치 명령·프로필은 `05_LLM다루기/3AI_분업_가이드.md` 4장. 자소서는 Google Drive 데스크톱 앱도 필요. 막힌 사이트를 내 크롬으로 열려면 크롬 원격 디버깅 + agy에 chrome-devtools MCP(`--autoConnect`) 등록(같은 가이드 4장) |
 | youtube-watch | Claude 데스크톱 앱 (내장 브라우저) |
 | basic-memory | Python 3.12+, uv |
 

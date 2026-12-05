@@ -11,7 +11,7 @@
       "name": "my-skills",
       "source": "./plugins/my-skills",
       "description": "지원 파이프라인·자소서·기업분석·영상분석·PDF분석·FreeLLMAPI·Claude vs Codex 토론·가이드 자료 등록·Obsidian 프로젝트 인수인계·3AI 분업(개발·자소서) 스킬 11종",
-      "version": "1.5.1"
+      "version": "1.5.2"
     },
     {
       "name": "enjoytrip-status",
