@@ -1,13 +1,13 @@
 # 3AI 분업 가이드 · Claude · Gemini · Codex
 
-> 요약: 무거운 개발 작업과 자소서 준비를 Claude·Gemini(Antigravity `agy`)·Codex에 나눠 맡기는 방법. 역할표, 단계별 모델, 어느 AI·어느 PC에서든 같은 스킬을 쓰는 법, 설치·로그인, 인계 파일, 문제 해결. | 언제: "플로우로 해 줘", "자소서 분업으로", 새 PC에서 분업 세팅, Claude가 아닌 AI가 이 스킬을 따라야 할 때 | 키워드: 3AI, 분업, 설계 구현 검토, agy, codex exec, 모델 지정, 멀티 에이전트 | 관련 스킬: tri-agent-flow, kr-cover-letter-trio, kr-job-pipeline, duel-chat | 출처: https://www.instagram.com/p/DghHMGZEc13/ (슬라이드 6), Antigravity·Codex 공식 문서 | 갱신: 2026-12-05
+> 요약: 무거운 개발 작업과 자소서 준비를 Claude·Gemini(Antigravity `agy`)·Codex에 나눠 맡기는 방법. 역할표, 단계별 모델, 어느 AI·어느 PC에서든 같은 스킬을 쓰는 법, 설치·로그인, 인계 파일, 문제 해결. | 언제: "플로우로 해 줘", "자소서 분업으로", 새 PC에서 분업 세팅, Claude가 아닌 AI가 이 스킬을 따라야 할 때 | 키워드: 3AI, 분업, 설계 구현 검토, agy, codex exec, 모델 지정, 멀티 에이전트 | 관련 스킬: tri-agent-flow, kr-cover-letter-trio, kr-job-pipeline, duel-chat | 출처: https://www.instagram.com/p/DghHMGZEc13/ (슬라이드 6), Antigravity·Codex 공식 문서 | 갱신: 2026-12-07
 
 ## 1. 두 가지 분업과 역할
 
 | 스킬 | 언제 | 1단계 | 2단계 | 3단계 | 반영 |
 | --- | --- | --- | --- | --- | --- |
 | `tri-agent-flow` | 무거운 개발 작업(새 기능, 파일 3개 이상, 리팩터링·마이그레이션, 설계 선택지 둘 이상) | 설계: Claude | 구현: Gemini | 검토: Codex | Claude 판정 → Gemini 수정 (최대 2라운드) |
-| `kr-cover-letter-trio` | 자소서 지원 준비를 나눠서 할 때 | 기업분석: Gemini (출처 상세표, 막힌 사이트는 내 크롬 세션) → 사실검증: Codex | 키워드·개조식: Claude | 검토: Codex | Claude 판정·수정 → `_v2` (최대 2라운드) |
+| `kr-cover-letter-trio` | 자소서 지원 준비를 나눠서 할 때 | 기업분석: Gemini (기본 agy, 출처 상세표, 막힌 사이트는 내 크롬 세션 / 선택: 학교 Gemini 수동 인계) → 사실검증: Codex | 키워드·개조식: Claude | 검토: Codex | Claude 판정·수정 → `_v2` (최대 2라운드) |
 
 공통 원칙 세 가지.
 1. **쓴(구현한) 모델은 자기 결과를 검토하지 않는다.** 도구가 없어 배치를 바꿔도 지킨다.
@@ -24,13 +24,14 @@
 | 개발 구현 (Gemini) | `agy models` 중 Pro급 최신, 단순 단위는 Flash급 | `agy -p ... --model <슬러그>` |
 | 개발 검토 (Codex) | 기본 코딩 모델 + 추론 `high` (보안·데이터면 `xhigh`) | `codex exec -m <모델> -c model_reasoning_effort="high"` 또는 `--profile flow-review` |
 | 자소서 기업분석 (Gemini) | **Pro 구독 최고 모델·최고 추론**: Gemini 4 Neon + Extra(xhigh) | `agy -p ... --model gemini-4-neon-xhigh` (또는 `--effort xhigh`) |
+| 자소서 기업분석 (학교 Gemini 수동 인계, 선택) | 사용자가 학교 계정 Gemini 웹에서 직접 실행. 모델·한도는 Claude가 정하거나 추정하지 않음 | Claude가 요청문을 보여 주고 사용자가 붙여 넣음 (CLI·계정 설정 안 건드림) |
 | 자소서 기업분석 사실검증 (Codex) | 기본 설정 모델 + 실시간 웹 검색 | `codex exec -s read-only --search` (`-m`·`-c` 없이) |
 | 자소서 작성 (Claude) | **Opus 고정 시도** → 안 되면 세션 모델로 쓰되 Opus로 바꾸자고 제안 | Claude Code: Opus 서브에이전트에 작성 위임 / Claude 앱: 모델 메뉴 |
 | 자소서 검토 (Codex) | **기본 설정 모델** (모델·강도 지정 안 함) | `codex exec`에 `-m`·`-c`·`--profile` 없이 |
 
 - 모델 이름은 몇 달마다 바뀐다. `agy`는 모르는 슬러그를 주면 다른 모델로 바꾸지 않고 실패하므로 `agy models`로 다시 고른다. Gemini 4 Neon은 Pro **유료** 구독에서 쓸 수 있다(체험판은 목록에 없을 수 있음).
 - Codex 추론 강도: `minimal | low | medium | high | xhigh`. 프로필 파일은 Codex 0.134 이후 `~/.codex/<이름>.config.toml`(최상위 키만), 그 전 버전은 `config.toml`의 `[profiles.<이름>]`.
-- 실제로 쓴 모델은 결과 파일 머리(개발: `BUILD_LOG.md`, 자소서: 기업분석 `분석 모델:` 줄)에 남긴다.
+- 실제로 쓴 모델은 결과 파일 머리(개발: `BUILD_LOG.md`, 자소서: 기업분석 `분석 모델:` 줄)에 남긴다. 학교 Gemini 수동 인계는 `분석 도구: Gemini 웹(학교 계정, 수동 인계)`를 적고, 모델은 사용자가 알려 준 경우만 적는다. 확인 못 한 모델·사용 한도는 적지 않는다.
 
 ## 3. 어느 AI·어느 PC에서든 같은 스킬 쓰기
 
@@ -82,9 +83,11 @@ model_reasoning_effort = "high"
 
 **셸이 없을 때(수동 인계):** 지휘하는 AI가 요청 파일·브리프를 만들어 주면 사용자가 Gemini 앱(Deep Research, 최상위 모델 선택)이나 ChatGPT/Codex에 붙여 넣고 결과를 다시 넘긴다. 단계 결과 파일 머리에 `담당: <AI>(수동)`을 적는다.
 
+**학교 Gemini 수동 인계 (자소서 기업분석, 선택):** "학교 Gemini로 기업분석해줘"라고 하면 셸이 있어도 이 경로를 쓴다. Claude가 공개 채용공고와 기업 공식 자료(자료별 URL·확인 위치)만 담은 `_인계/기업분석_요청.md`를 만들어 요청문을 보여 주고 **결과가 올 때까지 멈춘다.** 사용자가 학교 계정 Gemini에 붙여 넣고 결과를 돌려주면 Codex 사실검증 → Claude 초안 → Codex 독립 검토로 이어간다. 계정 전환·CLI 로그인 설정은 건드리지 않는다. 자세한 절차는 `kr-cover-letter-trio` SKILL.md 1-8.
+
 ## 6. 개인정보와 보안
 
-- 자소서: 마스터·프로젝트 상세 **원본은 Claude만** 읽는다. Gemini에는 회사·공고·문항만, Codex에는 `검토_브리프.md`(지원 상황 + 이번 글에 쓴 사실 발췌 + 쓰지 말 것)만 넘긴다.
+- 자소서: 마스터·프로젝트 상세 **원본은 Claude만** 읽는다. Gemini에는 회사·공고·문항만(학교 계정 Gemini에는 공개 채용공고·기업 공식 자료만, 이력서·마스터·자소서·비공개 공고·개인 경험 제외), Codex에는 `검토_브리프.md`(지원 상황 + 이번 글에 쓴 사실 발췌 + 쓰지 말 것)만 넘긴다.
 - 브리프·인계 파일은 Drive 개인 폴더에만 둔다. **이 저장소는 공개라서 절대 커밋하지 않는다.**
 - API 키·`.env`를 프롬프트에 붙이지 않는다. 로그인 계정을 공유하지 않는다.
 
@@ -108,4 +111,5 @@ model_reasoning_effort = "high"
 - 2026-12-04: 개발 분업은 게시물 배치(설계 Claude · 구현 Gemini · 검토 Codex)를 기본으로 함. 처음 제안한 "구현 Codex · 검토 Gemini"는 대체 배치로 둠.
 - 2026-12-04: 자소서는 기업분석 Gemini(Pro 최고 성능), 작성 Claude(AI 티 기준: `06_스킬_플러그인/한국어_휴머나이저_korean-skills.md`, `06_스킬_플러그인/휴먼스코프_scope_AI티_구성_스킬.md`), 검토 Codex(기본 모델, 지원 상황·내 정보 브리프)로 정함.
 - 2026-12-05: 자소서 기업분석은 Gemini가 출처 상세표(문장별 [S번호], 위치·발췌·접근 방식)를 쓰고, Codex가 출처를 직접 열어 사실검증. 자소서에는 `일치` 사실만 쓴다. 막힌 사이트는 사용자 크롬 세션(Gemini는 chrome-devtools MCP, 대체로 Claude in Chrome)으로 읽기만.
+- 2026-12-07: 자소서 기업분석에 학교 Gemini 수동 인계 옵션 추가(공개 자료만 담은 요청문 → 사용자가 붙여 넣기 → Codex 검증). 기본 agy 경로와 3AI 분업은 그대로.
 - 2026-12-04: 자소서 작성 모델은 세션 모델에 맡기지 않고 Opus 고정을 먼저 시도, 안 되면 바꾸자고 제안.
