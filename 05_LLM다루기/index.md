@@ -1,6 +1,6 @@
 # 05_LLM다루기 · 인덱스
 
-> 요약: LLM 도구·에이전트 구성·원격 제어·무료 API 등 AI 활용 환경 자료. | 갱신: 2026-12-04
+> 요약: LLM 도구·에이전트 구성·원격 제어·무료 API 등 AI 활용 환경 자료. | 갱신: 2026-12-08
 
 | 문서·폴더 | 언제 연다 | 같이 쓰는 것 |
 | --- | --- | --- |
@@ -13,6 +13,7 @@
 | `3AI_분업_가이드.md` | Claude·Gemini·Codex 분업(개발 설계·구현·검토, 자소서 기업분석·작성·검토), 단계별 모델, 어느 AI·PC에서든 같은 스킬 쓰기, 설치·로그인 | tri-agent-flow, kr-cover-letter-trio |
 | `에이전트_하나_매뉴얼_운영법.md` | 에이전트를 늘리지 않고 작업별 매뉴얼(=스킬)·툴박스·검증 목록으로 운영하기 | skill-creator |
 | [Codex·Claude Code 세션 포크와 병렬 작업](클로드코드/Codex_Claude_세션_포크와_병렬_작업_가이드.md) | 같은 대화에서 대안을 포크하거나, 독립 과제를 위임하고 결과를 모을 때 | Codex 서브에이전트, Claude Code 서브에이전트·Agent Teams |
+| `Craft-Anything_AI_앱재구현_엔진.md` | 웹·앱·게임을 분석해 Claude Code로 비슷하게 재구현·비교하는 도구(미설치), 그룹웨어 적용 가능성과 대안 | craft-anything-cli(MCP) |
 | `Agent-Reach_웹수집_CLI.md` | Claude Code가 유튜브 자막·레딧·GitHub를 직접 검색·읽게 하는 CLI | youtube-watch와 나눠 씀 |
 | `MULTI_AGENT_GATEWAY_BUILD.md` | 주 에이전트 + 저비용 보조 모델(OmniRoute) 구현 요청서. 에이전트에 그대로 전달용 | — |
 | `FreeLLMAPI-Sync/index.md` | 무료 LLM 통합 API 설정 파일 안내 (파일 자체는 `[Drive]`) | freellmapi |
