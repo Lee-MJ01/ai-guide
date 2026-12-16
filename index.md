@@ -16,7 +16,7 @@
    - 없으면 설치 명령을 사용자에게 보여 주고 승인을 받은 뒤 설치한다. 설치 후 `06_스킬_플러그인/컴퓨터별_설치현황.md`에 기록하고 push한다.
 4. **열지 않는 파일:**
    - `[Drive]` 아래의 `.md` → 옛 안내문이다. GitHub 쪽 같은 경로를 본다.
-   - 예외: `[Drive]/_개인/사용자_배경.md` (비공개 사용자 배경)와 `[Drive]/_개인/취업/` (자소서·기업분석용 상세 경험 자료, `00_INDEX.md`부터). 자소서·면접·기업분석·공고 선별에서 경험을 연결할 때만 연다.
+   - 예외: `[Drive]/_개인/사용자_배경.md` (비공개 사용자 배경)와 `[Drive]/_개인/취업/` · Drive `자기소개서_AI_사전지식/` (자소서·기업분석·면접·협업용 비공개 자료, `00_INDEX.md`부터). 자소서·면접·기업분석·공고 선별·협업/채용 에티켓 질문일 때만 연다.
    - `[Drive]/_pdf_cache/*/full.md` 통째로 읽기 금지 → `notes.md`·`index.md`를 보고 `pages/pNNN.md`만 연다 (`tools/index.md`).
    - `[Drive]/05_LLM다루기/FreeLLMAPI-Sync/*.json` → 비밀키. freellmapi 작업일 때만, 값을 답변·문서에 옮기지 않는다.
    - `.pdf` 원본 → 먼저 `pdf-drive-analyzer` 스킬로 캐시를 만든 뒤 캐시를 읽는다.
@@ -33,7 +33,8 @@
 | 공고 선별 → 기업분석 → 자소서 키워드·개조식 한 번에, 자소서 폴더 상태 정리 | `01_취업준비/지원_파이프라인_가이드.md` | kr-job-pipeline (3AI 분업은 kr-cover-letter-trio) |
 | 채용공고 고르기, 기업·직무 분석 | `01_취업준비/index.md` | kr-company-research |
 | 자소서 개조식 정리·첨삭, AI 티 지우기 | `01_취업준비/index.md` (구성 단위 AI 티는 `06_스킬_플러그인/휴먼스코프_scope_AI티_구성_스킬.md`) | kr-cover-letter, korean-skills(humanizer), scope(미설치) |
-| 면접 준비 | `01_취업준비/면접준비_가이드.md` | kr-company-research |
+| 면접 준비 (직무·PT·AI·인성면접, 자기소개, 상황대처) | `01_취업준비/면접준비_가이드.md` (비공개 특강 정리본은 Drive `자기소개서_AI_사전지식/00_INDEX.md`의 `직무면접`·`인성면접`) | kr-company-research |
+| 개발자 협업·커뮤니케이션·보고·갈등·AI 협업·채용전형 에티켓 | `01_취업준비/index.md` → Drive `자기소개서_AI_사전지식/01_개발자를_위한_커뮤니케이션_스킬.md` | — |
 | Java 알고리즘 코드 리뷰 | `02_개발학습/Java_알고리즘_코드리뷰_가이드.md` | — |
 | 프로젝트 코드 분석, Claude Code 개발 세팅 | `02_개발학습/index.md` | ECC |
 | 큰 프로젝트를 여러 세션·여러 AI로 이어가기, 팀 문서 체계(Obsidian) | `02_개발학습/Obsidian_개발팀_프로젝트_가이드.md` | obsidian-project-flow |
