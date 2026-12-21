@@ -1,6 +1,6 @@
 # 3AI 분업 가이드 · Claude · Gemini · Codex
 
-> 요약: 무거운 개발 작업과 자소서 준비를 Claude·Gemini(Antigravity `agy`)·Codex에 나눠 맡기는 방법. 역할표, 단계별 모델, 어느 AI·어느 PC에서든 같은 스킬을 쓰는 법, 설치·로그인, 인계 파일, 문제 해결. | 언제: "플로우로 해 줘", "자소서 분업으로", 새 PC에서 분업 세팅, Claude가 아닌 AI가 이 스킬을 따라야 할 때 | 키워드: 3AI, 분업, 설계 구현 검토, agy, codex exec, 모델 지정, 멀티 에이전트 | 관련 스킬: tri-agent-flow, kr-cover-letter-trio, kr-job-pipeline, duel-chat | 출처: https://www.instagram.com/p/DghHMGZEc13/ (슬라이드 6), Antigravity·Codex 공식 문서 | 갱신: 2026-12-07
+> 요약: 무거운 개발 작업과 자소서 준비를 Claude·Gemini(Antigravity `agy`)·Codex에 나눠 맡기는 방법. 역할표, 단계별 모델, 어느 AI·어느 PC에서든 같은 스킬을 쓰는 법, 설치·로그인, 인계 파일, 문제 해결. | 언제: "플로우로 해 줘", "자소서 분업으로", 새 PC에서 분업 세팅, Claude가 아닌 AI가 이 스킬을 따라야 할 때 | 키워드: 3AI, 분업, 설계 구현 검토, agy, codex exec, 모델 지정, 멀티 에이전트 | 관련 스킬: tri-agent-flow, kr-cover-letter-trio, kr-job-pipeline, duel-chat | 출처: https://www.instagram.com/p/DghHMGZEc13/ (슬라이드 6), Antigravity·Codex 공식 문서 | 갱신: 2026-12-18
 
 ## 1. 두 가지 분업과 역할
 
@@ -79,7 +79,7 @@ model_reasoning_effort = "high"
 | 분업 | 위치 | 파일 |
 | --- | --- | --- |
 | 개발 | 프로젝트 `docs/_ai/tasks/YYYY-MM-DD-<slug>/` (Obsidian 볼트가 있으면 그 `_ai/` 아래) | `PLAN.md`(Claude) → `BUILD_LOG.md`(Gemini) → `REVIEW.md`(Codex) |
-| 자소서 | `[취준]\나의 자소서\<기업명>(작성중)\` 와 그 안 `_인계\`, 기업분석 폴더 | `_인계/기업분석_요청.md` → 기업분석 파일(8장 출처 상세표) → (막힌 출처) `_인계/수집자료/*.md` → `<기업명>_기업분석_사실검증.md` → 키워드·개조식 → `_인계/검토_브리프.md` → `<기업명>_검토결과.md` → `_개조식_v2.md` |
+| 자소서 | `[취준]\나의 자소서\01_작성중\<기업명>\` 와 그 안 `_인계\` (완료·이동 후 `_작업과정\_인계\`), 기업분석 폴더 | `_인계/기업분석_요청.md` → 기업분석 파일(8장 출처 상세표) → (막힌 출처) `_인계/수집자료/*.md` → `<기업명>_기업분석_사실검증.md` → 키워드·개조식 → `_인계/검토_브리프.md` → `<기업명>_검토결과.md` → `_개조식_v2.md` |
 
 **셸이 없을 때(수동 인계):** 지휘하는 AI가 요청 파일·브리프를 만들어 주면 사용자가 Gemini 앱(Deep Research, 최상위 모델 선택)이나 ChatGPT/Codex에 붙여 넣고 결과를 다시 넘긴다. 단계 결과 파일 머리에 `담당: <AI>(수동)`을 적는다.
 
