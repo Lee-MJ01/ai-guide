@@ -6,7 +6,7 @@
 
 - **글:** "AI 디자인 스킬 티어리스트 8종" · 작성 투쏠 · 2026-12-07 공식 문서 기준이라고 표기
 - S~C 티어는 글쓴이가 릴스에서 매긴 **개인 평가**다. 아래 상황별 선택은 README를 읽고 따로 정리한 AI 의견이다.
-- **확인 방식:** 공개 노션을 내장 브라우저로 읽고 8개 공식 README와 대조(2026-12-22). **설치·실행은 하지 않았다.**
+- **확인 방식:** 공개 노션을 내장 브라우저로 읽고 8개 공식 README와 대조(2026-12-22). Impeccable만 desktop-ntuj7e4에 설치했고(4.13.16), 나머지는 설치하지 않았다.
 
 ## 상황별 선택
 
@@ -29,7 +29,7 @@
 | --- | --- | --- | --- |
 | S | Unslop · `heydamir/unslop` | 터미널: `claude plugin marketplace add heydamir/unslop` → `claude plugin install unslop@heydamir` | `/unslop this dashboard` |
 | S | Taste Skill · `Leonxlnx/taste-skill` | `/plugin marketplace add Leonxlnx/taste-skill` → `/plugin install taste-skill@taste-skill` 또는 `npx skills add Leonxlnx/taste-skill --skill design-taste-frontend` | 만들 페이지 설명과 자료를 주고 요청 |
-| A | Impeccable · `pbakaus/impeccable` | 프로젝트 폴더에서 `npx impeccable install` | `/impeccable init` → `/impeccable critique <대상>` |
+| A | Impeccable · `pbakaus/impeccable` | 전역, 훅 없이: `npx impeccable install --providers=claude --scope=global --no-hooks --yes` (프로젝트별 설치는 그 폴더에서 `npx impeccable install`) | `/impeccable init` → `/impeccable critique <대상>` |
 | A | Make Interfaces Feel Better · `jakubkrehel/make-interfaces-feel-better` | `npx skills add jakubkrehel/make-interfaces-feel-better` | "이 화면 빠르게 점검해 줘" |
 | B | Web Design Guidelines · `vercel-labs/agent-skills` | `npx skills add vercel-labs/agent-skills --skill web-design-guidelines` | 검토할 파일 경로 지정 |
 | B | Emil Kowalski · `emilkowalski/skills` | `/plugin marketplace add emilkowalski/skills` → `/plugin install emil@emilkowalski` | `/emil:review-animations` |
@@ -48,6 +48,7 @@
 
 - 8개 저장소 모두 존재하고 최근(2026-12-11~22) 갱신됐다. 글의 기능 설명은 README와 대체로 맞는다.
 - Taste Skill의 검사 스크립트는 Node 22 이상과 Chrome·Edge·Chromium이 필요하다. 검사하는 페이지의 스크립트가 실행되므로 믿을 수 있는 로컬 프로젝트에만 쓴다.
+- Impeccable의 자동 검사 훅은 UI 파일을 고칠 때마다 모델 승인과 별개로 실행된다. README는 켜기를 권하지만 이 PC에는 빼고 설치했다. 보라색 그라데이션 제목을 넣은 시험용 HTML에서 `detect`가 문제 5건을 찾는 것까지 확인했고, `/impeccable` 명령은 아직 써 보지 않았다.
 - Impeccable은 새 디자인을 시작할 때 외부 사이트에서 시안 목록을 가져오고, 통계 전송이 켜져 있으면 선택 기록을 익명으로 보낸다.
 - Unslop의 이미지 생성은 유료 서비스를 쓸 수 있으며, 실행 전 매번 확인한다고 적혀 있다. 라이선스는 CC BY 4.0(출처 표시).
 - ECC에 든 make-interfaces-feel-better는 커뮤니티 PR에서 가져왔다고 적혀 있어 원본 최신판과 내용이 다를 수 있다.

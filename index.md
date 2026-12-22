@@ -53,7 +53,7 @@
 | 자소서를 기업분석(Gemini)·작성(Claude)·검토(Codex)로 나눠 진행 | `05_LLM다루기/3AI_분업_가이드.md` | kr-cover-letter-trio |
 | Claude Code에서 Gemini에게 작업 맡기기 | `05_LLM다루기/클로드코드/Claude_Code에서_Gemini_호출_Antigravity_CLI.md` | Antigravity CLI(`agy -p`) |
 | 앱 화면(MVP)을 Figma 디자인 시스템으로 | `07_디자인/index.md` | Figma 커넥터 |
-| 만든 화면의 AI 티 지우기, UI 다듬기·점검 | `06_스킬_플러그인/AI디자인_스킬_8선.md` | ecc:make-interfaces-feel-better, unslop·impeccable(미설치) |
+| 만든 화면의 AI 티 지우기, UI 다듬기·점검 | `06_스킬_플러그인/AI디자인_스킬_8선.md` | impeccable, ecc:make-interfaces-feel-better |
 | 토큰·한도 절약, 세션 기억, 프로젝트에 맞는 훅·스킬 추천 | `06_스킬_플러그인/클로드코드_무료플러그인_5선.md` | claude-code-setup, headroom(미설치) |
 | 영상·링크·PDF를 가이드에 정리해 넣기 | `00_공통기준/새_자료_정리_규칙.md` | ai-guide-intake |
 | 이 가이드 자체를 고치기·정리하기 | `00_공통기준/저장소_운영_규칙.md` | — |
