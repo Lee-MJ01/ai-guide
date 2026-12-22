@@ -131,5 +131,5 @@ in:inbox ("account blocked" "renew your subscription" ...)
 
 ## 6. 관련 문서
 
-- [[Jev-TypeSafe-AI-초고속-판단모델]] — 반복 판단 자동화의 모델 레벨 접근
+- [[Jev-TypeSafe-AI-초고속-판단모델]] — 반복 판단 자동화의 모델 레벨 접근 (보관)
 - [[스마트폰-AI-원격제어]] — 자동화 작업을 외부에서 이어받기

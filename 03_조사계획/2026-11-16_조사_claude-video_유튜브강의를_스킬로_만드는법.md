@@ -1,5 +1,7 @@
 # 클로드가 유튜브 강의를 보고 스킬로 만드는 법 (claude-video)
 
+> 상태: 보관(사용 안 함, 2026-12-22) · 대체: `plugins/my-skills/skills/youtube-watch/SKILL.md`
+
 - **URL**: https://www.instagram.com/p/DftQRuEvFOz/
 - **Owner**: @pickit_.official (PICKIT | 픽잇 · AI 연구소)
 - **Posted**: 2026-11-14T03:36:46.000Z

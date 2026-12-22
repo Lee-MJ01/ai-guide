@@ -1,5 +1,7 @@
 # GPT Astra 개발환경 연동 도구 3종 — Context7 / GPT Researcher / LangGraph
 
+> 상태: 보관(사용 안 함, 2026-12-22) · 대체: 각 도구의 공식 저장소. 소개만 있고 설치법은 없다
+
 > **주제 분류**: AI 코딩 에이전트 / 개발환경 세팅
 > **정리일**: 2026-09-22
 > **원본**: @ai.yeongseon (신영선의 ai탐구) — [인스타그램](https://www.instagram.com/p/Ddc0pOITUSa/) (2026-09-19, 조회 72,103 / 좋아요 474)
