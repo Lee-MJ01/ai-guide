@@ -46,6 +46,7 @@
 | 사진 편집, 영상 제작 | `04_콘텐츠제작/index.md` | hyperframes(설치된 PC만) |
 | LLM 도구·에이전트·Claude Code 활용법 | `05_LLM다루기/index.md` | freellmapi, duel-chat |
 | 대화 포크, 서브에이전트 병렬 작업·결과 취합 | [05_LLM다루기/index.md](05_LLM다루기/index.md)의 세션 포크와 병렬 작업 가이드 | Codex·Claude Code 내장 기능 |
+| 어떤 업무를 AI에게 맡길지 고르기, 업무 절차서(SOP)·위임 요청문, AI 도입 효과 측정 | `05_LLM다루기/AI업무위임_5단계_가이드.md` | skill-creator |
 | AI 바꿔도 작업 기억 이어가기 (개인 대화 기억) | `05_LLM다루기/Basic-Memory_AI공용노트_MCP.md` | basic-memory MCP |
 | Claude Code 모드(Mods) 만들기·켜기: 패널, `/명령어`, 세션끼리 넘기기, 쉬운 요청 haiku로 | `05_LLM다루기/클로드코드/Claude_Code_Mods_가이드.md` | plugin-authoring(Claude Code 내장) |
 | 스킬·플러그인 찾기, 새 PC 세팅 | `06_스킬_플러그인/index.md` | find-skills(미설치) |

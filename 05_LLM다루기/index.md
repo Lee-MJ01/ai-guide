@@ -11,6 +11,7 @@
 | `Jev-TypeSafe-AI-초고속-판단모델.md` | 문장 대신 판단값만 주는 분류·판단 모델 | — |
 | `Basic-Memory_AI공용노트_MCP.md` | 여러 AI가 같은 기억 노트를 쓰게 하는 MCP 세팅 (세션 이어가기). 프로젝트 저장소 안에서 이어가기는 `02_개발학습/Obsidian_개발팀_프로젝트_가이드.md` 9장 | basic-memory MCP |
 | `3AI_분업_가이드.md` | Claude·Gemini·Codex 분업(개발 설계·구현·검토, 자소서 기업분석·작성·검토), 단계별 모델, 어느 AI·PC에서든 같은 스킬 쓰기, 설치·로그인 | tri-agent-flow, kr-cover-letter-trio |
+| `AI업무위임_5단계_가이드.md` | 어떤 일을 AI에게 맡길지 고르기, 절차서 7칸, 위임 요청 틀, 절약 시간·오류 측정 | skill-creator |
 | `에이전트_하나_매뉴얼_운영법.md` | 에이전트를 늘리지 않고 작업별 매뉴얼(=스킬)·툴박스·검증 목록으로 운영하기 | skill-creator |
 | [Codex·Claude Code 세션 포크와 병렬 작업](클로드코드/Codex_Claude_세션_포크와_병렬_작업_가이드.md) | 같은 대화에서 대안을 포크하거나, 독립 과제를 위임하고 결과를 모을 때 | Codex 서브에이전트, Claude Code 서브에이전트·Agent Teams |
 | `Craft-Anything_AI_앱재구현_엔진.md` | 웹·앱·게임을 분석해 Claude Code로 비슷하게 재구현·비교하는 도구(미설치), 그룹웨어 적용 가능성과 대안 | craft-anything-cli(MCP) |
