@@ -1,6 +1,6 @@
 # 05_LLM다루기 · 인덱스
 
-> 요약: LLM 도구·에이전트 구성·원격 제어·무료 API 등 AI 활용 환경 자료. | 갱신: 2026-12-08
+> 요약: LLM 도구·에이전트 구성·원격 제어·무료 API 등 AI 활용 환경 자료. | 갱신: 2026-12-22
 
 | 문서·폴더 | 언제 연다 | 같이 쓰는 것 |
 | --- | --- | --- |
@@ -16,6 +16,7 @@
 | `Craft-Anything_AI_앱재구현_엔진.md` | 웹·앱·게임을 분석해 Claude Code로 비슷하게 재구현·비교하는 도구(미설치), 그룹웨어 적용 가능성과 대안 | craft-anything-cli(MCP) |
 | `Agent-Reach_웹수집_CLI.md` | Claude Code가 유튜브 자막·레딧·GitHub를 직접 검색·읽게 하는 CLI | youtube-watch와 나눠 씀 |
 | `MULTI_AGENT_GATEWAY_BUILD.md` | 주 에이전트 + 저비용 보조 모델(OmniRoute) 구현 요청서. 에이전트에 그대로 전달용 | — |
+| [무료 플러그인 5선](../06_스킬_플러그인/클로드코드_무료플러그인_5선.md) | Claude Code 토큰·한도 절약, 세션 기억, OmniRoute 설치와 주의점 | headroom, claude-mem |
 | `FreeLLMAPI-Sync/index.md` | 무료 LLM 통합 API 설정 파일 안내 (파일 자체는 `[Drive]`) | freellmapi |
 | `클로드코드/Claude_Code에서_Gemini_호출_Antigravity_CLI.md` | Claude Code가 `agy -p`로 Gemini에게 작업 위임 (약관 허용 범위, 설치·로그인·오류). 설계·구현·검토 3단 분업은 tri-agent-flow 스킬 | duel-chat, tri-agent-flow |
 | `클로드코드/Claude_Code_Mods_가이드.md` | Claude Code에 패널·명령어·세션 간 인수인계·싼 모델 우회를 모드로 추가 (Claude Code에서만 동작) | plugin-authoring(내장) |
