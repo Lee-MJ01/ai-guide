@@ -1,6 +1,6 @@
 # AI 연결 설정 · 가이드를 자동으로 보게 하기
 
-> 요약: Claude 앱·Claude Code·ChatGPT·Codex가 작업 전에 GitHub `Lee-MJ01/ai-guide`의 `index.md`를 먼저 보도록 넣는 설정 문구와 위치. | 언제: 새 PC, 새 계정, 새 프로젝트 세팅 | 갱신: 2026-12-02
+> 요약: Claude 앱·Claude Code·ChatGPT·Codex가 작업 전에 GitHub `Lee-MJ01/ai-guide`의 `index.md`를 먼저 보도록 넣는 설정 문구와 위치. | 언제: 새 PC, 새 계정, 새 프로젝트 세팅 | 갱신: 2027-01-01
 
 AI는 이 가이드를 스스로 찾아오지 않는다. 아래 문구를 한 번 넣어 두어야 "요청 → index.md 확인" 흐름이 자동으로 돌아간다.
 
@@ -23,8 +23,9 @@ PDF·zip 같은 큰 파일과 비밀 설정은 Google Drive "AI_공통_작업_�
 
 1. 가이드를 받는다 (동기화 폴더 밖, 1MB 안팎):
    ```
-   git clone --depth 1 https://github.com/Lee-MJ01/ai-guide.git %USERPROFILE%\ai-guide
+   git clone --depth 1 https://github.com/Lee-MJ01/ai-guide.git "$env:USERPROFILE\ai-guide"
    ```
+   (PowerShell 기준. 명령 프롬프트면 `%USERPROFILE%\ai-guide`)
    macOS·Linux: `git clone --depth 1 https://github.com/Lee-MJ01/ai-guide.git ~/ai-guide`
 2. `~/.claude/CLAUDE.md` (Windows `C:\Users\<사용자>\.claude\CLAUDE.md`) 맨 아래에 추가한다. 모든 프로젝트에 적용된다.
 
