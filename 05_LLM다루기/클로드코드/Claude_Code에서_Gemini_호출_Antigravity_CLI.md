@@ -29,7 +29,7 @@ agy --version
 
 **2. 첫 로그인은 사람이 직접:** 터미널에서 `agy` 실행 → Google OAuth 선택. 헤드리스 모드는 이때 저장된 자격 증명을 쓴다. 개인 무료·Pro·Ultra 모두 된다고 자료는 설명한다.
 
-**3. Claude Code에서 위임**
+**3. Claude Code에서 위임** (팀 프로젝트라면 공지와 팀 합의에서 외부 AI에 코드를 보내도 되는지 먼저 확인한다)
 - 말로: "이 함수 구현은 제미나이한테 agy로 맡기고, 결과 받아서 검토해 줘"
 - Claude가 실행할 명령 예:
 
@@ -38,7 +38,7 @@ agy models                                   # 쓸 수 있는 모델 슬러그 �
 agy -p "src/foo.ts에 X 기능 구현" --model <슬러그> --output-format json --print-timeout 600s
 ```
 
-- `--output-format json`이면 `status`·`response`·`error` 필드로 성공 여부를 판단하기 쉽다. `stream-json`은 진행 상황을 실시간으로 받는다.
+- `--output-format json`이면 `status`·`response`·`error`·`denied_actions` 필드가 나온다. **`status`가 `SUCCESS`이고 종료 코드가 0이어도 `denied_actions`가 있으면 일을 못 했을 수 있다**(2027-01-01, agy 1.6.7 시험). 바뀐 파일을 `git status --short`와 `git diff HEAD`로 직접 확인한다. `stream-json`은 진행 상황을 실시간으로 받는다.
 - 이어서 지시: `--continue`(`-c`) 또는 `--conversation <ID>`.
 - 헤드리스에는 확인 창이 없어 승인 안 된 도구 작업은 막힌다(종료 코드는 0, stderr에 안내). 필요한 명령만 설정 파일 `permissions.allow`에 넣는다. `--dangerously-skip-permissions`는 쓰지 않는다.
 

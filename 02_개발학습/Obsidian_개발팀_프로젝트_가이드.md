@@ -1,10 +1,11 @@
 # 개발 팀 프로젝트에서 Obsidian 활용하기
 
-> 요약: 개발팀의 기술 문서·아키텍처·API·ADR·회의록·트러블슈팅을 Git 저장소 안 Obsidian 볼트로 관리하는 실전 가이드. 공유 방식 4종 비교, 폴더 구조, 플러그인, PR 워크플로, 문서 사이트 배포, AI 에이전트 인수인계(9장), 템플릿, 보안 포함. | 언제: 팀 프로젝트 문서 체계를 잡을 때, Obsidian을 팀에 도입할지 판단할 때, 큰 프로젝트를 여러 AI·세션에 걸쳐 이어갈 때 | 키워드: Obsidian, 옵시디언, 볼트, docs-as-code, ADR, Obsidian Git, Bases, Relay, MkDocs, 인수인계 | 관련 스킬: obsidian-project-flow | 출처: Obsidian 공식 도움말 + 실사용 사례(16장) | 갱신: 2026-11-25
+> 요약: 개발팀의 기술 문서·아키텍처·API·ADR·회의록·트러블슈팅을 Git 저장소 안 Obsidian 볼트로 관리하는 실전 가이드. 공유 방식 4종 비교, 폴더 구조, 플러그인, PR 워크플로, 문서 사이트 배포, AI 에이전트 인수인계(9장), 템플릿, 보안 포함. | 언제: 팀 프로젝트 문서 체계를 잡을 때, Obsidian을 팀에 도입할지 판단할 때, 큰 프로젝트를 여러 AI·세션에 걸쳐 이어갈 때 | 키워드: Obsidian, 옵시디언, 볼트, docs-as-code, ADR, Obsidian Git, Bases, Relay, MkDocs, 인수인계 | 관련 스킬: obsidian-project-flow | 출처: Obsidian 공식 도움말 + 실사용 사례(16장) | 갱신: 2027-01-01
 
 - 권장 조합: **Obsidian + GitHub Private Repository + GitHub Issues/Projects + Slack/Discord**
 - 조사·정리 기준일: 2026-11-25. 가격·인원 제한·뷰 종류는 바뀔 수 있으니 도입 시점에 16장 공식 링크로 다시 확인한다.
 - 여러 AI·세션에 걸친 작업 흐름 이어가기만 필요하면 9장과 스킬 `obsidian-project-flow`부터 본다.
+- **이 문서는 팀이 Obsidian을 쓰기로 합의했을 때의 방식이다.** 합의하지 않은 팀 저장소에는 `docs/` 볼트나 `_ai/` 폴더를 만들지 않는다. 팀 진행 방식은 [팀 프로젝트 운영 가이드](팀프로젝트_운영_가이드.md)를 본다.
 
 ---
 
@@ -933,6 +934,16 @@ exclude_docs: |
 
 이 절차는 스킬 **`obsidian-project-flow`**(`plugins/my-skills/skills/obsidian-project-flow/SKILL.md`)로 만들어 두었다. 스킬이 없는 AI도 저장소의 `AGENTS.md`만 읽으면 같은 규칙을 따르도록 설계했다.
 
+**저장소가 누구 것인지 먼저 정한다.** 아래 9.1~9.5는 혼자 쓰는 저장소이거나, 팀이 저장소 안에 AI 기록을 두기로 합의한 경우다.
+
+| 상황 | AI 기록 위치 | 저장소의 `AGENTS.md`·`CLAUDE.md`·`.gitignore` |
+| --- | --- | --- |
+| 혼자 쓰는 저장소 | 저장소 안 `docs/_ai/` | 스킬이 블록을 추가한다 |
+| 팀 저장소, 합의 없음 (기본) | 저장소 밖 개인 폴더 | 건드리지 않는다 |
+| 팀 저장소, 팀이 합의함 | 합의한 문서만 팀이 정한 위치. 내 STATUS·세션 기록은 따로 합의하지 않았으면 저장소 밖 | 팀이 정한 내용만 MR로 바꾼다 |
+
+팀 저장소에서는 `git config --local aiguide.mode team`으로 표시해 두면 스킬이 둘째 줄대로 움직인다. 스킬에 `aiguide.mode`라는 말이 없으면 옛 버전이니 `plugins/my-skills/skills/obsidian-project-flow/SKILL.md`를 읽고 따른다.
+
 ### 9.1 구성 요소
 
 | 파일 | 역할 | 쓰는 방식 |
@@ -1538,6 +1549,7 @@ Obsidian 공식 도움말은 커뮤니티 플러그인이 컴퓨터 파일에 �
 
 ### AI 에이전트 인수인계 (여러 세션·여러 AI로 진행할 때)
 
+- [ ] 혼자 쓰는 저장소인지 팀 저장소인지 정했다. 팀 저장소인데 합의가 없으면 아래 항목 대신 개인 폴더를 쓴다(9장).
 - [ ] 저장소 루트에 `AGENTS.md`(+ `CLAUDE.md`의 `@AGENTS.md`)를 두었다.
 - [ ] `docs/_ai/STATUS.md`와 `docs/_ai/sessions/`를 만들었다.
 - [ ] AI가 커밋·push해도 되는 범위를 정했다.
@@ -1631,6 +1643,6 @@ Obsidian은 모든 협업 문제를 해결하는 도구가 아니다. 아래와 
 5. GitHub Issues/Projects는 업무 상태를 관리하고, Obsidian은 기술적 맥락과 지식을 관리한다.
 6. API/DB/아키텍처가 변경되는 PR에는 관련 문서 갱신 여부를 반드시 확인한다.
 7. 플러그인은 Git, Templates를 먼저 적용하고 나머지는 실제 필요가 생길 때 추가한다.
-8. 여러 세션·여러 AI로 진행하는 큰 프로젝트라면 `AGENTS.md` + `docs/_ai/STATUS.md` + `docs/_ai/sessions/`를 처음부터 만들고, 스킬 `obsidian-project-flow`로 시작·종료 루틴을 지킨다(9장).
+8. 여러 세션·여러 AI로 진행하는 큰 프로젝트라면 `AGENTS.md` + `docs/_ai/STATUS.md` + `docs/_ai/sessions/`를 처음부터 만들고, 스킬 `obsidian-project-flow`로 시작·종료 루틴을 지킨다(9장). 팀 저장소라면 팀이 합의한 뒤에만 저장소 안에 만들고, 합의 전에는 각자 저장소 밖에 둔다.
 
 Obsidian 도입의 성공 여부는 플러그인 개수나 문서 수가 아니라 **팀원이 필요한 기술적 맥락을 빠르게 찾고, 과거의 의사결정과 문제 해결 경험을 다시 활용할 수 있는지**로 판단해야 한다.
